@@ -207,6 +207,13 @@ export default function Sjekken() {
           Prisene er tilbud hentet for <a href="/#h-profil">én bestemt profil</a>. Din pris blir en annen. Ingenting du skriver her lagres.
         </p>
       </aside>
+
+      {anbefalt.length > 0 && (
+        <a href="#s3" className="answer-bar">
+          <span>{tittel}</span>
+          <span className="answer-bar-pil" aria-hidden="true">↓</span>
+        </a>
+      )}
     </div>
   );
 }
