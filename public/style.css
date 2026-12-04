@@ -253,3 +253,7 @@ a:hover { color: #000; background: var(--neon-tint); }
   .site-header, .site-footer, .sjekk-main, .answer-actions { display: none !important; }
   .sjekk-aside { position: static; }
 }
+
+/* Anbefalt rad i pristabellen */
+.pristabell tr.anbefalt td { background: var(--neon-tint); }
+.godt-valg { display: inline-block; margin-left: 8px; padding: 3px 7px; background: var(--neon); font: 600 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; vertical-align: 2px; white-space: nowrap; }
