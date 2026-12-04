@@ -1,0 +1,13 @@
+id,navn,gruppe,rekkefolge
+leier,Leier bolig,Bolig,1
+leilighet,Eier leilighet,Bolig,2
+hus,Eier hus,Bolig,3
+hytte,Har hytte,Bolig,4
+jobber,Jobber,Familie og jobb,5
+partner,Bor med partner,Familie og jobb,6
+barn,Har barn,Familie og jobb,7
+lan,Har boliglån,Familie og jobb,8
+bil,Bil,Dette har du,9
+spark,Elsparkesykkel,Dette har du,10
+dyr,Hund eller katt,Dette har du,11
+reiser,Reiser utenlands,Dette har du,12
