@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dekket.info/forsikringer/livsforsikring" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -22,34 +22,16 @@
 
   <header class="site-header">
     <div class="container site-header-inner">
-      <a href="/" class="logo" aria-label="dekket.info forside">
-        <img src="/images/android-chrome-192x192.png" width="28" height="28" alt="" aria-hidden="true">
-        <span>dekket<span class="logo-dot">.info</span></span>
-      </a>
-      <nav aria-label="Hovedmeny">
-        <div class="hamburger-wrap" id="hambWrap">
-          <button class="hamburger-btn" aria-label="Åpne meny" aria-expanded="false" aria-controls="hambMenu" id="hambBtn" onclick="toggleHamb()">
-            <span></span><span></span><span></span>
-          </button>
-          <div class="hamburger-dropdown" id="hambMenu" role="menu">
-            <a href="/forsikringer/innboforsikring" role="menuitem">Innboforsikring</a>
-            <a href="/forsikringer/bilforsikring" role="menuitem">Bilforsikring</a>
-            <a href="/forsikringer/reiseforsikring" role="menuitem">Reiseforsikring</a>
-            <a href="/forsikringer/barneforsikring" role="menuitem">Barneforsikring</a>
-            <a href="/forsikringer/livsforsikring" role="menuitem" aria-current="page">Livsforsikring</a>
-            <a href="/forsikringer/helseforsikring" role="menuitem">Helseforsikring</a>
-            <a href="/forsikringer/ulykkesforsikring" role="menuitem">Ulykkesforsikring</a>
-            <a href="/forsikringer/dyreforsikring" role="menuitem">Dyreforsikring</a>
-            <a href="/forsikringer/sykkelforsikring" role="menuitem">Sykkelforsikring</a>
-            <div class="menu-divider"></div>
-            <a href="/forsikringer" class="menu-all" role="menuitem">Alle forsikringer →</a>
-          </div>
-        </div>
+      <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
+        <a href="/om">Om</a>
+        <a href="/sjekk" class="btn">Finn forsikringer</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="page" data-forsikring="liv">
 
     <nav class="breadcrumb" aria-label="Brødsmuler">
       <a href="/">Hjem</a><span class="sep">/</span><a href="/forsikringer">Forsikringer</a><span class="sep">/</span><span class="current">Livsforsikring</span>
@@ -106,7 +88,7 @@
           <div class="provider-desc">Bankintegrert løsning – gunstig hvis du allerede er DNB-kunde med boliglån hos dem.</div>
         </div>
       </div>
-      <p style="font-size:12px;color:#aaa;margin-top:16px;">Pris og sammenligninger mellom forsikringsselskaper er gjort etter å ha hentet inn et tilbud basert på like vilkår. Noen selskaper kan være bedre for andre og vi har ikke personlig erfaring med hver tilbyder.</p>
+      <p style="font-size:12px;color:#5C5C5C;margin-top:16px;">Pris og sammenligninger mellom forsikringsselskaper er gjort etter å ha hentet inn et tilbud basert på like vilkår. Noen selskaper kan være bedre for andre og vi har ikke personlig erfaring med hver tilbyder.</p>
     </section>
 
     <section class="seo-section">
@@ -143,32 +125,19 @@
         <h2>Finn alle forsikringene du trenger</h2>
         <p>Kryss av din livssituasjon og se en komplett oversikt – inkludert hva du bør ha for å sikre familien.</p>
       </div>
-      <a href="/forsikringer" class="cta-white">Finn mine forsikringer →</a>
+      <a href="/sjekk" class="cta-white">Finn forsikringer →</a>
     </div>
 
   </main>
 
   <footer class="site-footer">
-    <div class="links">
-      <a href="https://www.finansportalen.no/forsikring/" target="_blank" rel="noopener noreferrer">Finansportalen</a>
-      <a href="/om">Om</a>
+    <div class="container">
+      <a href="/" class="logo">dekket<span class="logo-dot">.info</span></a>
+      <div class="links"><a href="/forsikringer">Alle forsikringer</a><a href="/om">Om</a></div>
+      <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning. dekket.info selger ikke forsikring.</p>
     </div>
-    <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning.</p>
   </footer>
 
-  <script>
-    function toggleHamb(){
-      var w=document.getElementById("hambWrap");
-      var b=document.getElementById("hambBtn");
-      var open=w.classList.toggle("open");
-      b.setAttribute("aria-expanded",open);
-    }
-    document.addEventListener("click",function(e){
-      var w=document.getElementById("hambWrap");
-      if(w&&!w.contains(e.target)){w.classList.remove("open");document.getElementById("hambBtn").setAttribute("aria-expanded","false");}
-    });
-  </script>
-
-  <script src="/priser.js"></script>
+  <script type="module" src="/src/priser.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "oppdatert": "2026-12-04T19:35:24.767Z",
-  "kilde": "google-sheets",
+  "oppdatert": "2026-12-04T19:51:53.804Z",
+  "kilde": "mal",
   "situasjoner": [
     {
       "id": "leier",
@@ -46,7 +46,7 @@
     },
     {
       "id": "lan",
-      "navn": "Har boliglÃ¥n",
+      "navn": "Har boliglån",
       "gruppe": "Familie og jobb",
       "rekkefolge": 8
     },
@@ -93,7 +93,7 @@
       ],
       "prisLav": 420,
       "prisHoy": 499,
-      "side": "forsikringer/bil.html"
+      "side": "forsikringer/bilforsikring"
     },
     {
       "id": "spark",
@@ -138,7 +138,7 @@
       ],
       "prisLav": 175,
       "prisHoy": 210,
-      "side": "forsikringer/innbo.html"
+      "side": "forsikringer/innboforsikring"
     },
     {
       "id": "hus",
@@ -198,7 +198,7 @@
       ],
       "prisLav": 199,
       "prisHoy": 249,
-      "side": "forsikringer/reise.html"
+      "side": "forsikringer/reiseforsikring"
     },
     {
       "id": "ufore",
@@ -219,7 +219,7 @@
       ],
       "prisLav": 200,
       "prisHoy": 320,
-      "side": null
+      "side": "forsikringer/helseforsikring"
     },
     {
       "id": "liv",
@@ -243,7 +243,7 @@
       ],
       "prisLav": 90,
       "prisHoy": 180,
-      "side": "forsikringer/liv.html"
+      "side": "forsikringer/livsforsikring"
     },
     {
       "id": "liv",
@@ -266,7 +266,7 @@
       ],
       "prisLav": 90,
       "prisHoy": 180,
-      "side": "forsikringer/liv.html"
+      "side": "forsikringer/livsforsikring"
     },
     {
       "id": "barne",
@@ -285,7 +285,7 @@
       ],
       "prisLav": 279,
       "prisHoy": 330,
-      "side": "forsikringer/barne.html"
+      "side": "forsikringer/barneforsikring"
     },
     {
       "id": "ulykke",
@@ -302,7 +302,7 @@
       ],
       "prisLav": 85,
       "prisHoy": 95,
-      "side": "forsikringer/ulykke.html"
+      "side": "forsikringer/ulykkesforsikring"
     },
     {
       "id": "dyr",
@@ -321,7 +321,7 @@
       ],
       "prisLav": 230,
       "prisHoy": 265,
-      "side": "forsikringer/dyre.html"
+      "side": "forsikringer/dyreforsikring"
     }
   ],
   "kilder": [],
@@ -544,7 +544,7 @@
       {
         "variant": null,
         "selskap": "Europeiske",
-        "produkt": "Ã…rsreise",
+        "produkt": "Årsreise",
         "pris": 199,
         "profil": "standard",
         "hentet": "2026-03",
@@ -554,7 +554,7 @@
       {
         "variant": null,
         "selskap": "If",
-        "produkt": "Ã…rsreise",
+        "produkt": "Årsreise",
         "pris": 215,
         "profil": "standard",
         "hentet": "2026-03",
@@ -564,7 +564,7 @@
       {
         "variant": null,
         "selskap": "SpareBank 1",
-        "produkt": "Ã…rsreise",
+        "produkt": "Årsreise",
         "pris": 220,
         "profil": "standard",
         "hentet": "2026-02",
@@ -574,7 +574,7 @@
       {
         "variant": null,
         "selskap": "Gjensidige",
-        "produkt": "Ã…rsreise",
+        "produkt": "Årsreise",
         "pris": 230,
         "profil": "standard",
         "hentet": "2026-03",
@@ -584,7 +584,7 @@
       {
         "variant": null,
         "selskap": "DNB",
-        "produkt": "Ã…rsreise",
+        "produkt": "Årsreise",
         "pris": 249,
         "profil": "standard",
         "hentet": "2026-04",
@@ -740,7 +740,7 @@
       {
         "variant": "uforhet",
         "selskap": "DNB",
-        "produkt": "UfÃ¸reforsikring",
+        "produkt": "Uføreforsikring",
         "pris": 650,
         "profil": "standard",
         "hentet": "2026-01",
@@ -750,7 +750,7 @@
       {
         "variant": "uforhet",
         "selskap": "Storebrand",
-        "produkt": "UfÃ¸reforsikring",
+        "produkt": "Uføreforsikring",
         "pris": 680,
         "profil": "standard",
         "hentet": "2026-01",
@@ -760,7 +760,7 @@
       {
         "variant": "uforhet",
         "selskap": "Gjensidige",
-        "produkt": "UfÃ¸reforsikring",
+        "produkt": "Uføreforsikring",
         "pris": 720,
         "profil": "standard",
         "hentet": "2026-01",

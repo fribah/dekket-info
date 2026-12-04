@@ -1,13 +1,13 @@
 id,navn,nivaa,naar,hvorfor,kilder,pris_lav,pris_hoy,side,aktiv
-bil,Bilforsikring,lov,bil,Fordi du har bil. Ansvarsdelen er lovpålagt.,"har_ikke,egen,vet_ikke",,,forsikringer/bil.html,ja
+bil,Bilforsikring,lov,bil,Fordi du har bil. Ansvarsdelen er lovpålagt.,"har_ikke,egen,vet_ikke",,,forsikringer/bilforsikring,ja
 spark,Elsparkesykkel,lov,spark,Fordi du har elsparkesykkel. Ansvar er lovpålagt.,"har_ikke,egen,vet_ikke",30,60,,ja
-innbo,Innboforsikring,bor,leier|leilighet|hus,"Fordi du har ting hjemme som kan brenne, bli stjålet eller få vannskade.","har_ikke,egen,fagforening,vet_ikke",,,forsikringer/innbo.html,ja
+innbo,Innboforsikring,bor,leier|leilighet|hus,"Fordi du har ting hjemme som kan brenne, bli stjålet eller få vannskade.","har_ikke,egen,fagforening,vet_ikke",,,forsikringer/innboforsikring,ja
 hus,Husforsikring,bor,hus,Fordi du eier huset. Banken krever den som regel.,"har_ikke,egen,vet_ikke",700,1100,,ja
 hytte,Hytteforsikring,bor,hytte,Fordi du har hytte.,"har_ikke,egen,vet_ikke",300,500,,ja
-reise,Reiseforsikring,bor,reiser,Fordi du reiser utenlands.,"har_ikke,egen,kort,fagforening,jobb,vet_ikke",,,forsikringer/reise.html,ja
-ufore,Uføreforsikring,bor,jobber,Fordi du lever av lønnen din. NAV gir omtrent 66 prosent.,"har_ikke,egen,fagforening,jobb,vet_ikke",200,320,,ja
-liv,Livsforsikring,bor,barn|lan,Fordi andre er avhengige av inntekten din.,"har_ikke,egen,fagforening,jobb,vet_ikke",90,180,forsikringer/liv.html,ja
-liv,Livsforsikring,kan,partner+!barn+!lan,Hvis partneren ikke klarer seg alene.,"har_ikke,egen,fagforening,jobb,vet_ikke",90,180,forsikringer/liv.html,ja
-barne,Barneforsikring,bor,barn,Fordi du har barn.,"har_ikke,egen,vet_ikke",,,forsikringer/barne.html,ja
-ulykke,Ulykkesforsikring,kan,alle,Ofte dekket av jobb eller fagforening.,"har_ikke,egen,fagforening,jobb,vet_ikke",,,forsikringer/ulykke.html,ja
-dyr,Dyreforsikring,kan,dyr,Veterinærregningen kan bli stor.,"har_ikke,egen,vet_ikke",,,forsikringer/dyre.html,ja
+reise,Reiseforsikring,bor,reiser,Fordi du reiser utenlands.,"har_ikke,egen,kort,fagforening,jobb,vet_ikke",,,forsikringer/reiseforsikring,ja
+ufore,Uføreforsikring,bor,jobber,Fordi du lever av lønnen din. NAV gir omtrent 66 prosent.,"har_ikke,egen,fagforening,jobb,vet_ikke",200,320,forsikringer/helseforsikring,ja
+liv,Livsforsikring,bor,barn|lan,Fordi andre er avhengige av inntekten din.,"har_ikke,egen,fagforening,jobb,vet_ikke",90,180,forsikringer/livsforsikring,ja
+liv,Livsforsikring,kan,partner+!barn+!lan,Hvis partneren ikke klarer seg alene.,"har_ikke,egen,fagforening,jobb,vet_ikke",90,180,forsikringer/livsforsikring,ja
+barne,Barneforsikring,bor,barn,Fordi du har barn.,"har_ikke,egen,vet_ikke",,,forsikringer/barneforsikring,ja
+ulykke,Ulykkesforsikring,kan,alle,Ofte dekket av jobb eller fagforening.,"har_ikke,egen,fagforening,jobb,vet_ikke",,,forsikringer/ulykkesforsikring,ja
+dyr,Dyreforsikring,kan,dyr,Veterinærregningen kan bli stor.,"har_ikke,egen,vet_ikke",,,forsikringer/dyreforsikring,ja
