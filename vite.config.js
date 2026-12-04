@@ -1,6 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
+import { readdirSync, existsSync } from 'fs'
+
+// Selskapssidene lages av scripts/lag-selskapssider.mjs før bygging
+const selskapssider = existsSync(resolve(__dirname, 'selskaper'))
+  ? Object.fromEntries(readdirSync(resolve(__dirname, 'selskaper')).filter((f) => f.endsWith('.html')).map((f) => ['selskap-' + f.replace('.html', ''), resolve(__dirname, 'selskaper', f)]))
+  : {}
 
 export default defineConfig({
   plugins: [react()],
@@ -11,6 +17,8 @@ export default defineConfig({
         forsikringer: resolve(__dirname, 'forsikringer.html'),
         om: resolve(__dirname, 'om.html'),
         sjekk: resolve(__dirname, 'sjekk.html'),
+        selskaper: resolve(__dirname, 'selskaper.html'),
+        ...selskapssider,
         innboforsikring: resolve(__dirname, 'forsikringer/innboforsikring.html'),
         bilforsikring: resolve(__dirname, 'forsikringer/bilforsikring.html'),
         reiseforsikring: resolve(__dirname, 'forsikringer/reiseforsikring.html'),

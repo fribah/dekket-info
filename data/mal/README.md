@@ -8,6 +8,7 @@ Arket har fire faner. Navnene må være nøyaktig disse, og første rad er kolon
 | Forsikringer | Hva som anbefales, og når (punkt 2) |
 | Kilder | Kredittkort, fagforeninger og jobbordninger, og hva de dekker |
 | Priser | Pris per selskap. Brukes til prisspenn og «for dyrt» |
+| Selskaper (valgfri) | Navn, nettside og kort beskrivelse til selskapssidene |
 
 ## Kolonner som trenger forklaring
 
@@ -30,6 +31,10 @@ Arket har fire faner. Navnene må være nøyaktig disse, og første rad er kolon
 
 **Priser**
 - `bekreftet`: `nei` betyr at prisen er en plassholder som må sjekkes.
+
+**Selskaper**
+- `navn` må skrives likt som i Priser-fanen.
+- Et selskap som har priser, får side selv om det mangler her, men da uten nettside og beskrivelse.
 
 ## Oppdatere siden
 

@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-04T19:51:53.804Z",
+  "oppdatert": "2026-12-04T20:15:54.183Z",
   "kilde": "mal",
   "situasjoner": [
     {
@@ -884,5 +884,79 @@
         "bekreftet": false
       }
     ]
-  }
+  },
+  "selskaper": [
+    {
+      "id": "agria",
+      "navn": "Agria",
+      "nettside": null,
+      "beskrivelse": ""
+    },
+    {
+      "id": "dnb",
+      "navn": "DNB",
+      "nettside": "https://www.dnb.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "eika",
+      "navn": "Eika",
+      "nettside": null,
+      "beskrivelse": ""
+    },
+    {
+      "id": "enter",
+      "navn": "Enter",
+      "nettside": "https://www.enterforsikring.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "europeiske",
+      "navn": "Europeiske",
+      "nettside": "https://www.europeiske.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "fremtind",
+      "navn": "Fremtind",
+      "nettside": "https://www.fremtind.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "gjensidige",
+      "navn": "Gjensidige",
+      "nettside": "https://www.gjensidige.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "if",
+      "navn": "If",
+      "nettside": "https://www.if.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "sparebank-1",
+      "navn": "SpareBank 1",
+      "nettside": "https://www.sparebank1.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "storebrand",
+      "navn": "Storebrand",
+      "nettside": "https://www.storebrand.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "tryg",
+      "navn": "Tryg",
+      "nettside": "https://www.tryg.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "vertikal-helse",
+      "navn": "Vertikal Helse",
+      "nettside": null,
+      "beskrivelse": ""
+    }
+  ]
 }

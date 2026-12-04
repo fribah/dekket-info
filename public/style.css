@@ -111,7 +111,7 @@ a:hover { color: #000; background: var(--neon-tint); }
 
 /* Profil (hvem prisene gjelder) */
 .profile { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
-.profile-figure { flex: 1 1 320px; max-width: 420px; aspect-ratio: 1 / 1; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.profile-figure { flex: 1 1 320px; max-width: 420px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
 .profile-figure svg { width: 80%; height: auto; }
 .profile-text { flex: 1 1 480px; min-width: 0; }
 .profile-text > p { font-size: 18px; color: var(--body); max-width: 560px; margin: 12px 0 24px; }

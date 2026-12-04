@@ -12,6 +12,10 @@ const dato = (s) => {
 const norm = (s) => String(s || '').toLowerCase().replace(/forsikring|\s+/g, '').trim();
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+const slug = (s) => s.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const kjente = new Set((data.selskaper || []).map((s) => s.id));
+const selskapLenke = (navn) => (kjente.has(slug(navn)) ? `<a href="/selskaper/${slug(navn)}">${esc(navn)}</a>` : esc(navn));
+
 // Antall selskaper på forsiden
 const selskaper = new Set(Object.values(data.priser).flat().map((p) => p.selskap));
 document.querySelectorAll('[data-antall-selskaper]').forEach((el) => {
@@ -44,7 +48,7 @@ main?.querySelectorAll('[data-pristabell]').forEach((plass) => {
   const rader = liste.map((p) => {
     const godt = anbefalt && norm(p.selskap) === anbefalt;
     return `<tr${godt ? ' class="anbefalt"' : ''}>
-      <td class="selskap">${esc(p.selskap)}${godt ? ' <span class="godt-valg">Et godt valg</span>' : ''}</td>
+      <td class="selskap">${selskapLenke(p.selskap)}${godt ? ' <span class="godt-valg">Et godt valg</span>' : ''}</td>
       <td>${esc(p.produkt)}${p.bekreftet ? '' : ' <span class="ubekreftet">(ikke bekreftet)</span>'}</td>
       <td>${kr(p.pris)} kr</td>
       <td>${kr(p.pris * 12)} kr</td>

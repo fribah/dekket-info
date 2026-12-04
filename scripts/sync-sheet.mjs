@@ -9,7 +9,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
-const FANER = ['Situasjoner', 'Forsikringer', 'Kilder', 'Priser'];
+const FANER = ['Situasjoner', 'Forsikringer', 'Kilder', 'Priser', 'Selskaper'];
 const NIVAA = ['lov', 'bor', 'kan'];
 const KILDER = ['har_ikke', 'egen', 'kort', 'fagforening', 'jobb', 'vet_ikke'];
 const KILDETYPER = ['kort', 'fagforening', 'jobb'];
@@ -44,10 +44,16 @@ function parseCsv(tekst) {
   });
 }
 
+const VALGFRIE = new Set(['Selskaper']);
+
 async function hentFane(fane, fraMal, sheetId) {
-  if (fraMal) return parseCsv(await readFile(path.join('data/mal', fane + '.csv'), 'utf8'));
+  if (fraMal) {
+    try { return parseCsv(await readFile(path.join('data/mal', fane + '.csv'), 'utf8')); }
+    catch (e) { if (VALGFRIE.has(fane)) return []; throw e; }
+  }
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(fane)}`;
   const res = await fetch(url);
+  if (!res.ok && VALGFRIE.has(fane)) return [];
   if (!res.ok) throw new Error(`Fant ikke fanen «${fane}» (HTTP ${res.status}). Er arket delt som «Alle med lenken kan se»?`);
   const tekst = await res.text();
   if (tekst.trimStart().startsWith('<')) throw new Error(`Fikk en innloggingsside i stedet for fanen «${fane}». Del arket som «Alle med lenken kan se».`);
@@ -90,7 +96,7 @@ const fraMal = process.argv.includes('--fra-mal');
 const sheetId = process.env.SHEET_ID;
 if (!fraMal && !sheetId) { console.error('Sett SHEET_ID, eller kjør med --fra-mal.'); process.exit(1); }
 
-const [sitR, forsR, kildR, prisR] = await Promise.all(FANER.map(t => hentFane(t, fraMal, sheetId)));
+const [sitR, forsR, kildR, prisR, selskR] = await Promise.all(FANER.map(t => hentFane(t, fraMal, sheetId)));
 
 const situasjoner = [];
 const sitIds = new Set();
@@ -149,6 +155,21 @@ if (krev('Priser', prisR, ['forsikring', 'selskap', 'pris_mnd', 'hentet'])) {
   for (const l of Object.values(priser)) l.sort((a, b) => a.pris - b.pris);
 }
 
+// Selskaper: fra Selskaper-fanen (valgfri) pluss alle selskaper som har priser.
+// Google gir den første fanen hvis «Selskaper» ikke finnes, så den må ha kolonnen «nettside».
+const slug = (s) => s.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const selskaper = new Map();
+if (selskR.length && 'nettside' in selskR[0] && 'navn' in selskR[0]) {
+  for (const r of selskR) {
+    if (!r.navn || !ja(r.aktiv)) continue;
+    selskaper.set(slug(r.navn), { id: slug(r.navn), navn: r.navn, nettside: r.nettside || null, beskrivelse: r.beskrivelse || '' });
+  }
+}
+for (const p of Object.values(priser).flat()) {
+  const id = slug(p.selskap);
+  if (!selskaper.has(id)) selskaper.set(id, { id, navn: p.selskap, nettside: null, beskrivelse: '' });
+}
+
 // Prisspenn: fra Forsikringer-fanen, ellers regnet ut fra Priser (hovedvariant).
 for (const fo of forsikringer) {
   const l = (priser[fo.id] || []).filter((p, _, a) => !p.variant || p.variant === a[0].variant);
@@ -162,8 +183,8 @@ if (feil.length) {
   process.exit(1);
 }
 
-const data = { oppdatert: new Date().toISOString(), kilde: fraMal ? 'mal' : 'google-sheets', situasjoner, forsikringer, kilder, priser };
+const data = { oppdatert: new Date().toISOString(), kilde: fraMal ? 'mal' : 'google-sheets', situasjoner, forsikringer, kilder, priser, selskaper: [...selskaper.values()].sort((a, b) => a.navn.localeCompare(b.navn, 'nb')) };
 await mkdir(path.dirname(UT), { recursive: true });
 await writeFile(UT, JSON.stringify(data, null, 2) + '\n', 'utf8');
 const antPriser = Object.values(priser).reduce((n, l) => n + l.length, 0);
-console.log(`Skrev ${UT}: ${situasjoner.length} situasjoner, ${forsikringer.length} forsikringsregler, ${kilder.length} kilder, ${antPriser} priser.`);
+console.log(`Skrev ${UT}: ${situasjoner.length} situasjoner, ${forsikringer.length} forsikringsregler, ${kilder.length} kilder, ${antPriser} priser, ${selskaper.size} selskaper.`);

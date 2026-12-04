@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/lag-selskapssider.mjs && vite",
+    "build": "node scripts/lag-selskapssider.mjs && vite build",
     "preview": "vite preview",
     "data": "node scripts/sync-sheet.mjs",
-    "data:mal": "node scripts/sync-sheet.mjs --fra-mal"
+    "data:mal": "node scripts/sync-sheet.mjs --fra-mal",
+    "selskaper": "node scripts/lag-selskapssider.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
