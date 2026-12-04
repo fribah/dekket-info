@@ -1,6 +1,6 @@
 # Google Sheets-arket for dekket.info
 
-Arket har fire faner. Navnene må være nøyaktig disse, og første rad er kolonnenavn.
+Arket har fem faner, der Selskaper er valgfri. Navnene må være nøyaktig disse, og første rad er kolonnenavn.
 
 | Fane | Hva den styrer |
 |---|---|
