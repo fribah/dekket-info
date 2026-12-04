@@ -10,6 +10,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         forsikringer: resolve(__dirname, 'forsikringer.html'),
         om: resolve(__dirname, 'om.html'),
+        sjekk: resolve(__dirname, 'sjekk.html'),
         innboforsikring: resolve(__dirname, 'forsikringer/innboforsikring.html'),
         bilforsikring: resolve(__dirname, 'forsikringer/bilforsikring.html'),
         reiseforsikring: resolve(__dirname, 'forsikringer/reiseforsikring.html'),

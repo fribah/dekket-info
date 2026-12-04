@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Har du forsikringene du trenger? | Dekket</title>
-  <meta name="description" content="Finn ut hvilke forsikringer du egentlig trenger." />
+  <title>Har du forsikringene du trenger? | dekket.info</title>
+  <meta name="description" content="Kryss av det som gjelder deg og se om du er dekket, betaler for mye eller har noe dobbelt. Gratis og uten innlogging." />
   <link rel="canonical" href="https://dekket.info/" />
   <meta property="og:title" content="Har du forsikringene du trenger? | dekket.info" />
-  <meta property="og:description" content="Finn ut hvilke forsikringer du egentlig trenger. Uavhengig og gratis." />
+  <meta property="og:description" content="Se om du er dekket, betaler for mye eller har noe dobbelt. Uavhengig og gratis." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dekket.info/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -21,116 +21,123 @@
 </head>
 <body>
 
-  <!-- ── Header ── -->
   <header class="site-header">
     <div class="container site-header-inner">
-      <a href="/" class="logo" aria-label="dekket.info forside">
-        <!-- D-shield: flat left, rounded right -->
-        <img src="/images/android-chrome-192x192.png" width="28" height="28" alt="" aria-hidden="true">
-        <span>dekket<span class="logo-dot">.info</span></span>
-      </a>
-      <nav aria-label="Hovedmeny">
-        <div class="hamburger-wrap" id="hambWrap">
-          <button class="hamburger-btn" aria-label="Åpne meny" aria-expanded="false" aria-controls="hambMenu" id="hambBtn" onclick="toggleHamb()">
-            <span></span><span></span><span></span>
-          </button>
-          <div class="hamburger-dropdown" id="hambMenu" role="menu">
-            <a href="/forsikringer/innboforsikring" role="menuitem">Innboforsikring</a>
-            <a href="/forsikringer/bilforsikring" role="menuitem">Bilforsikring</a>
-            <a href="/forsikringer/reiseforsikring" role="menuitem">Reiseforsikring</a>
-            <a href="/forsikringer/barneforsikring" role="menuitem">Barneforsikring</a>
-            <a href="/forsikringer/livsforsikring" role="menuitem">Livsforsikring</a>
-            <a href="/forsikringer/helseforsikring" role="menuitem">Helseforsikring</a>
-            <a href="/forsikringer/ulykkesforsikring" role="menuitem">Ulykkesforsikring</a>
-            <a href="/forsikringer/dyreforsikring" role="menuitem">Dyreforsikring</a>
-            <a href="/forsikringer/sykkelforsikring" role="menuitem">Sykkelforsikring</a>
-            <div class="menu-divider"></div>
-            <a href="/forsikringer" class="menu-all" role="menuitem">Alle forsikringer →</a>
-          </div>
-        </div>
+      <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/forsikringer">Alle forsikringer</a>
+        <a href="/om">Om</a>
+        <a href="/sjekk" class="btn">Finn forsikringer</a>
       </nav>
     </div>
   </header>
-  
-  <script>
-    function toggleHamb(){
-      var w=document.getElementById("hambWrap");
-      var b=document.getElementById("hambBtn");
-      var open=w.classList.toggle("open");
-      b.setAttribute("aria-expanded",open);
-    }
-    document.addEventListener("click",function(e){
-      var w=document.getElementById("hambWrap");
-      if(w&&!w.contains(e.target)){w.classList.remove("open");document.getElementById("hambBtn").setAttribute("aria-expanded","false");}
-    });
-  </script>
 
-  <main class="container">
-    <div class="hero">
-      <h1>Har du <span>forsikringene</span> du trenger?</h1>
-      <p>Kryss av din livssituasjon og få et ærlig svar. Ingen BankID innlogging, ingen oppringing av forsikringsselskaper.</p>
-      <a href="/forsikringer" class="cta">Finn mine forsikringer →</a>
-    </div>
+  <main>
+    <section class="container hero-front">
+      <div>
+        <h1>Har du forsikringene du trenger?</h1>
+        <p>Kryss av det som gjelder deg for å se om du er dekket, betaler for mye eller dobbelt. Gratis. Ingen BankID-innlogging, ingen oppringing av forsikringsselskaper.</p>
+        <a href="/sjekk" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a>
+        <div class="stats">
+          <div><strong>0 kr</strong><span>Gratis, uten innlogging</span></div>
+          <div><strong>4<small> kilder</small></strong><span>Egen, kort, fagforening, jobb</span></div>
+          <div><strong data-antall-selskaper>5<small> selskaper</small></strong><span>Prisene vi sammenligner</span></div>
+        </div>
+      </div>
 
-    <h2>Forsikringer</h2>
-    <div class="grid">
-      <a href="/forsikringer/innboforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 00-2-2H6a2 2 0 00-2 2v3"/><path d="M2 11a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/><path d="M4 17v2M20 17v2"/></svg>
-        <h3>Innboforsikring</h3>
-        <p>Alt du eier i boligen</p>
-      </a>
-      <a href="/forsikringer/bilforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-4l2.5-5h13L21 11v4a2 2 0 01-2 2M5 17a2 2 0 002 2h1a2 2 0 002-2M14 17a2 2 0 002 2h1a2 2 0 002-2"/></svg>
-        <h3>Bilforsikring</h3>
-        <p>Lovpålagt og viktig</p>
-      </a>
-      <a href="/forsikringer/reiseforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C20.3 6.7 21 5 20 4s-2.7-.3-3.5.5L13 8l-8.2-1.8a.5.5 0 00-.5.2l-1.1 1.1a.5.5 0 00.1.7L9 12l-2 2-3-.5-.5.5 2.5 2 2 2.5.5-.5-.5-3 2-2 3.7 5.7a.5.5 0 00.7.1l1.1-1.1a.5.5 0 00.2-.5z"/></svg>
-        <h3>Reiseforsikring</h3>
-        <p>Innen- og utenlands</p>
-      </a>
-      <a href="/forsikringer/barneforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><circle cx="17" cy="9" r="2.5"/><path d="M21 21v-1.5a3 3 0 00-2-2.8"/></svg>
-        <h3>Barneforsikring</h3>
-        <p>Sikrer barnets fremtid</p>
-      </a>
-      <a href="/forsikringer/livsforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-        <h3>Livsforsikring</h3>
-        <p>Trygghet for de etterlatte</p>
-      </a>
-      <a href="/forsikringer/helseforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-        <h3>Helseforsikring</h3>
-        <p>Behandling, uføre og kritisk sykdom</p>
-      </a>
-      <a href="/forsikringer/ulykkesforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <h3>Ulykkesforsikring</h3>
-        <p>Ved varig skade etter ulykke</p>
-      </a>
-      <a href="/forsikringer/dyreforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 015 5v3.5a3.5 3.5 0 01-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 018 13.5V10"/><circle cx="4" cy="8" r="2"/></svg>
-        <h3>Dyreforsikring</h3>
-        <p>For hund og katt</p>
-      </a>
-      <a href="/forsikringer/sykkelforsikring" class="card">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5L8.5 7H5"/><path d="M15 5h-4l-3 7.5h10l-2-5"/></svg>
-        <h3>Sykkelforsikring</h3>
-        <p>Dekker sykkelen din</p>
-      </a>
-    </div>
+      <div class="example" aria-label="Eksempel på svar">
+        <p class="eyebrow">Eksempel: leier, jobber, har bil</p>
+        <p class="big">Du kan spare opptil 5 400 kr i året</p>
+        <div class="status-list">
+          <div class="status status--missing"><strong><span class="dot" aria-hidden="true">●</span>Mangler:</strong> uføreforsikring</div>
+          <div class="status status--double"><strong><span class="dot" aria-hidden="true">●</span>Dobbelt:</strong> reise, på kortet og egen avtale</div>
+          <div class="status status--pricey"><strong><span class="dot" aria-hidden="true">●</span>For dyrt:</strong> bilforsikring</div>
+          <div class="status status--check"><strong><span class="dot" aria-hidden="true">●</span>Verdt å sjekke:</strong> uføre gjennom jobben</div>
+          <div class="status status--ok"><strong><span class="dot" aria-hidden="true">●</span>I orden:</strong> innboforsikring</div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section--gray" aria-labelledby="h-profil">
+      <div class="container profile">
+        <div class="profile-figure">
+          <svg viewBox="0 0 240 260" role="img" aria-label="Illustrasjon av en mann som vinker">
+            <circle cx="120" cy="140" r="104" fill="#47FF6F"/>
+            <path d="M78 244 V178 Q78 138 120 138 Q162 138 162 178 V244 Z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M86 176 Q74 206 80 236" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+            <path d="M156 168 Q178 138 182 102" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="184" cy="94" r="10" fill="#fff" stroke="#121212" stroke-width="3"/>
+            <path d="M202 78 Q211 86 208 98" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+            <path d="M212 64 Q226 78 220 98" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="120" cy="100" r="28" fill="#fff" stroke="#121212" stroke-width="3"/>
+            <circle cx="111" cy="97" r="2.5" fill="#121212"/>
+            <circle cx="129" cy="97" r="2.5" fill="#121212"/>
+            <path d="M110 108 Q120 117 130 108" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="profile-text">
+          <p class="eyebrow">Hvem prisene gjelder</p>
+          <h2 id="h-profil">Prisene vi viser er hentet for én person</h2>
+          <p>Vi har bedt om tilbud fra hvert selskap med de samme opplysningene, slik at prisene kan sammenlignes.</p>
+          <dl>
+            <div><dt>Kjønn og alder</dt><dd>Mann, 32 år</dd></div>
+            <div><dt>Familie</dt><dd>Samboer, 1 barn</dd></div>
+            <div><dt>Bosted</dt><dd>Oslo</dd></div>
+            <div><dt>Bolig</dt><dd>[Leier / eier leilighet, ca. m²]</dd></div>
+            <div><dt>Bil</dt><dd>[Modell og årsmodell], [km i året]</dd></div>
+            <div><dt>Bonus og skader</dt><dd>[Bonus %], ingen skader siste 5 år</dd></div>
+            <div><dt>Egenandel</dt><dd>[Standard, f.eks. 6 000 kr]</dd></div>
+          </dl>
+          <p class="notice"><strong>Din pris blir en annen.</strong> Forsikringspriser er personlige og avhenger blant annet av alder, bosted, bil, bonus og skadehistorikk. Bruk prisene som et utgangspunkt, ikke som et tilbud.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="h-steg">
+      <h2 id="h-steg">Én sjekk, tre svar</h2>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">01</span><h3>Hva trenger du?</h3><p>Bil, bolig, barn og jobb avgjør hvilke forsikringer du bør ha.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Betaler du for mye?</h3><p>Vi sammenligner det du betaler med prisene fra selskapene.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Har du noe dobbelt?</h3><p>Kredittkortet, fagforeningen og jobben kan dekke det samme som din egen avtale.</p></li>
+      </ol>
+    </section>
+
+    <section class="section section--gray" aria-labelledby="h-kjenner">
+      <div class="container">
+        <h2 id="h-kjenner">Kjenner du deg igjen?</h2>
+        <p class="lead">Forsikringer kommer fra fire steder: egen avtale, kredittkort, fagforening og jobb. Ingen har oversikten.</p>
+        <div class="quotes">
+          <div class="quote"><h3>«Jeg trodde jobben dekket det.»</h3><p>Mange tror de har uføreforsikring gjennom jobben uten å ha sjekket. Blir du ufør, gir NAV omtrent 66 prosent av inntekten.</p></div>
+          <div class="quote"><h3>«Jeg kjøpte reiseforsikring før ferien.»</h3><p>Kredittkortet kan allerede dekke reisen, så lenge du betaler den med kortet. Da betaler du to ganger for nesten det samme.</p></div>
+          <div class="quote"><h3>«Prisen går opp hvert år.»</h3><p>Forsikringen fornyes av seg selv. Sammenlign før neste fornyelse.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="h-les">
+      <div class="section-head">
+        <h2 id="h-les">Les om forsikringene</h2>
+        <a href="/forsikringer">Alle forsikringer</a>
+      </div>
+      <div class="grid">
+        <a href="/forsikringer/innboforsikring" class="linkcard"><span class="title">Innboforsikring</span><span class="sub">Tingene dine ved brann, vann og tyveri</span></a>
+        <a href="/forsikringer/reiseforsikring" class="linkcard"><span class="title">Reiseforsikring</span><span class="sub">Sykdom og uhell på reise</span></a>
+        <a href="/forsikringer/bilforsikring" class="linkcard"><span class="title">Bilforsikring</span><span class="sub">Ansvar er lovpålagt, kasko er valgfritt</span></a>
+        <a href="/forsikringer/helseforsikring" class="linkcard"><span class="title">Uføre og helse</span><span class="sub">Inntekt hvis du ikke kan jobbe</span></a>
+        <a href="/forsikringer/barneforsikring" class="linkcard"><span class="title">Barneforsikring</span><span class="sub">Sykdom og ulykke for barna</span></a>
+        <a href="/forsikringer/livsforsikring" class="linkcard"><span class="title">Livsforsikring</span><span class="sub">Penger til familien hvis du dør</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="links">
-      <a href="https://www.finansportalen.no/forsikring/" target="_blank" rel="noopener noreferrer">Finansportalen</a>
-      <a href="/om">Om</a>
+    <div class="container">
+      <a href="/" class="logo">dekket<span class="logo-dot">.info</span></a>
+      <div class="links"><a href="/forsikringer">Alle forsikringer</a><a href="/om">Om</a></div>
+      <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning. dekket.info selger ikke forsikring.</p>
     </div>
-    <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning.</p>
   </footer>
 
-  <script src="/priser.js"></script>
+  <script type="module" src="/src/priser.js"></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+id,type,navn,dekker,vilkar,lenke,sist_sjekket
+eksempel_kort,kort,[Navn på kredittkort],reise,[Vilkår: f.eks. hvor mye av reisen som må betales med kortet],,
+eksempel_fagforening,fagforening,[Navn på fagforening],"innbo,reise,ulykke",[Hva medlemskapet dekker],,
