@@ -172,4 +172,14 @@ ${kort}
     </div>`,
 }), 'utf8');
 
-console.log(`Lagde selskaper.html og ${data.selskaper.length} selskapssider.`);
+// Sitemap med alle sider som faktisk finnes
+const { readdir } = await import('node:fs/promises');
+const forsikringssider = (await readdir('forsikringer')).filter((f) => f.endsWith('.html')).map((f) => '/forsikringer/' + f.replace('.html', ''));
+const urler = ['/', '/sjekk', '/forsikringer', ...forsikringssider, '/selskaper', ...data.selskaper.map((s) => '/selskaper/' + s.id), '/om'];
+await writeFile('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urler.map((u) => `  <url><loc>https://dekket.info${u}</loc></url>`).join(String.fromCharCode(10))}
+</urlset>
+`, 'utf8');
+
+console.log(`Lagde selskaper.html, ${data.selskaper.length} selskapssider og sitemap med ${urler.length} adresser.`);

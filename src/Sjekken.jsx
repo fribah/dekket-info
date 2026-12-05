@@ -84,13 +84,46 @@ export default function Sjekken() {
     return r;
   }, [anbefalt, svar, pris]);
 
+  // Navn i løpende tekst: «uføreforsikring», «bil- og innboforsikring» osv.
+  const navnListe = (fs) => {
+    const n = fs.map((f) => f.navn.toLowerCase());
+    return n.length <= 1 ? (n[0] || '') : `${n.slice(0, -1).join(', ')} og ${n[n.length - 1]}`;
+  };
+  const tellOrd = (n) => `${ord(n)} ${n === 1 ? 'forsikring' : 'forsikringer'}`;
+  const mangler = resultat.mangler.map((x) => x.f);
+  const dobbelt = resultat.dobbelt.map((x) => x.f);
+  const dyrt = resultat.dyrt.map((x) => x.f);
+
   let tittel, under;
   const besvart = anbefalt.length - resultat.ubesvart;
   if (!anbefalt.length) { tittel = 'Kryss av for det som gjelder deg'; under = 'Da ser du hva du bør ha.'; }
-  else if (!besvart) { tittel = `Du bør ha ${ord(anbefalt.length)} ${anbefalt.length === 1 ? 'forsikring' : 'forsikringer'}`; under = 'Svar på om du har dem, så ser du pris og dobbeltdekning.'; }
-  else if (resultat.spar > 0) { tittel = `Du kan spare opptil ${kr(resultat.spar)} i året`; under = resultat.mangler.length ? `Og du mangler ${ord(resultat.mangler.length)} du bør ha.` : 'Se hva som er dobbelt eller for dyrt.'; }
-  else if (resultat.mangler.length) { tittel = `Du mangler ${ord(resultat.mangler.length)} du bør ha`; under = 'Se listen under.'; }
-  else { tittel = 'Det ser greit ut så langt'; under = 'Ingen dobbeltdekning og ingen høye priser.'; }
+  else if (!besvart) {
+    tittel = anbefalt.length <= 2 ? `Du bør ha ${navnListe(anbefalt)}` : `Du bør ha ${tellOrd(anbefalt.length)}`;
+    under = anbefalt.length <= 2 ? 'Svar på om du har dem, så ser du pris og dobbeltdekning.' : `${stor(navnListe(anbefalt))}. Svar på om du har dem.`;
+  } else if (resultat.spar > 0) {
+    tittel = `Du kan spare opptil ${kr(resultat.spar)} i året`;
+    const deler = [];
+    if (dobbelt.length) deler.push(`${stor(navnListe(dobbelt))} er dobbelt`);
+    if (dyrt.length) deler.push(`${dobbelt.length ? navnListe(dyrt) : stor(navnListe(dyrt))} er dyrere enn vanlig`);
+    if (mangler.length) deler.push(`du mangler ${navnListe(mangler)}`);
+    under = deler.join(', ') + '.';
+    under = stor(under);
+  } else if (mangler.length) {
+    tittel = `Du mangler ${navnListe(mangler)}`;
+    under = mangler.length === 1 ? 'Den bør du ha. Se hvorfor under.' : 'Disse bør du ha. Se hvorfor under.';
+  } else if (dobbelt.length) {
+    tittel = `Du kan ha ${navnListe(dobbelt)} dobbelt`;
+    under = 'Skriv inn hva du betaler for egen avtale, så ser du hva du kan spare.';
+  } else { tittel = 'Det ser greit ut så langt'; under = 'Ingen dobbeltdekning og ingen høye priser.'; }
+
+  // Kort oppsummering til stripen nederst på mobil
+  const stripe = [
+    ['missing', resultat.mangler.length, 'mangler'],
+    ['double', resultat.dobbelt.length, 'dobbelt'],
+    ['pricey', resultat.dyrt.length, 'for dyrt'],
+    ['check', resultat.sjekk.length, 'sjekk'],
+    ['ok', resultat.ok.length, 'i orden'],
+  ].filter(([, n]) => n > 0);
 
   const grupper = [
     ['mangler', 'status--missing', 'Mangler', resultat.mangler],
@@ -210,8 +243,17 @@ export default function Sjekken() {
 
       {anbefalt.length > 0 && (
         <a href="#s3" className="answer-bar">
-          <span>{tittel}</span>
-          <span className="answer-bar-pil" aria-hidden="true">↓</span>
+          <span className="answer-bar-tekst">
+            <span className="answer-bar-tittel">{tittel}</span>
+            {stripe.length > 0 ? (
+              <span className="answer-bar-status">
+                {stripe.map(([k, n, t]) => <span key={k} className={`ab-${k}`}><span className="dot" aria-hidden="true">●</span>{n} {t}</span>)}
+              </span>
+            ) : (
+              <span className="answer-bar-status"><span>{resultat.ubesvart} ikke besvart</span></span>
+            )}
+          </span>
+          <span className="answer-bar-knapp">Se svaret <span aria-hidden="true">↓</span></span>
         </a>
       )}
     </div>
