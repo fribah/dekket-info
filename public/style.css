@@ -153,7 +153,9 @@ a:hover { color: #000; background: var(--neon-tint); }
 .card:hover::after, .card:focus-visible::after, .linkcard:hover::after, .linkcard:focus-visible::after { transform: translateX(6px); background: var(--neon); border-color: var(--neon); }
 
 /* ── Forsikringsside ─────────────────────────────────────── */
-.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 96px; }
+.page { max-width: var(--max); margin: 0 auto; padding: 32px 24px 96px; }
+/* Samme bredde på alle sider; brødtekst holdes til lesbar linjelengde */
+.page .hero p, .page .seo-section > p, .page .tips, .page .rec-box, .page .coverage-list, .page .faq-section details, .page .faq-item { max-width: 760px; }
 .breadcrumb { font-size: 14px; margin: 0 0 24px; color: var(--muted); }
 .breadcrumb .sep { margin: 0 8px; }
 .breadcrumb .current { color: var(--muted); }
@@ -307,3 +309,11 @@ a:hover { color: #000; background: var(--neon-tint); }
   .answer-bar-pil { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--neon); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 }
 @media print { .answer-bar { display: none !important; } }
+
+/* Tabeller: rad løftes med skygge ved hover */
+.pristabell tbody tr { position: relative; transition: box-shadow .3s var(--ease), background-color .3s ease; }
+.pristabell tbody td { transition: background-color .3s ease; }
+.pristabell tbody tr:hover { box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 10px 24px rgba(0,0,0,.10); z-index: 1; }
+.pristabell tbody tr:hover td { background: var(--bg); border-bottom-color: transparent; }
+.pristabell tbody tr.anbefalt:hover td { background: var(--neon-tint); }
+.pristabell tbody tr:focus-within { box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
