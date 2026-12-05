@@ -25,10 +25,13 @@
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer">Alle forsikringer</a>
-        <a href="/selskaper">Selskaper</a>
-        <a href="/om">Om</a>
-        <a href="/sjekk" class="btn">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -38,7 +41,7 @@
       <div>
         <h1>Har du forsikringene du trenger?</h1>
         <p>Kryss av det som gjelder deg for å se om du er dekket, betaler for mye eller dobbelt. Gratis. Ingen BankID-innlogging, ingen oppringing av forsikringsselskaper.</p>
-        <a href="/sjekk" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a>
+        <a href="/finn-forsikringer" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a>
         <div class="stats">
           <div><strong>0 kr</strong><span>Gratis, uten innlogging</span></div>
           <div><strong>4<small> kilder</small></strong><span>Egen, kort, fagforening, jobb</span></div>
@@ -125,7 +128,7 @@
         <a href="/forsikringer/innboforsikring" class="linkcard"><span class="title">Innboforsikring</span><span class="sub">Tingene dine ved brann, vann og tyveri</span></a>
         <a href="/forsikringer/reiseforsikring" class="linkcard"><span class="title">Reiseforsikring</span><span class="sub">Sykdom og uhell på reise</span></a>
         <a href="/forsikringer/bilforsikring" class="linkcard"><span class="title">Bilforsikring</span><span class="sub">Ansvar er lovpålagt, kasko er valgfritt</span></a>
-        <a href="/forsikringer/helseforsikring" class="linkcard"><span class="title">Uføre og helse</span><span class="sub">Inntekt hvis du ikke kan jobbe</span></a>
+        <a href="/forsikringer/uforeforsikring" class="linkcard"><span class="title">Uføreforsikring</span><span class="sub">Inntekt hvis du ikke kan jobbe</span></a>
         <a href="/forsikringer/barneforsikring" class="linkcard"><span class="title">Barneforsikring</span><span class="sub">Sykdom og ulykke for barna</span></a>
         <a href="/forsikringer/livsforsikring" class="linkcard"><span class="title">Livsforsikring</span><span class="sub">Penger til familien hvis du dør</span></a>
       </div>

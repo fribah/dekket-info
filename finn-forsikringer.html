@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finn forsikringene du trenger | dekket.info</title>
   <meta name="description" content="Kryss av det som gjelder deg og se hvilke forsikringer du bør ha, om du betaler for mye og om noe er dobbelt." />
-  <link rel="canonical" href="https://dekket.info/sjekk" />
+  <link rel="canonical" href="https://dekket.info/finn-forsikringer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,10 +18,13 @@
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer">Alle forsikringer</a>
-        <a href="/selskaper">Selskaper</a>
-        <a href="/om">Om</a>
-        <a href="/sjekk" class="btn" aria-current="page">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn" aria-current="page">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>

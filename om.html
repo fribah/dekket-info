@@ -21,10 +21,13 @@
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer">Alle forsikringer</a>
-        <a href="/selskaper">Selskaper</a>
-        <a href="/om" aria-current="page">Om</a>
-        <a href="/sjekk" class="btn">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om" aria-current="page">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -32,11 +35,11 @@
   <main class="page">
 
     <nav class="breadcrumb" aria-label="Brødsmuler">
-      <a href="/">Hjem</a><span class="sep">/</span><span class="current">Om Dekket</span>
+      <a href="/">Hjem</a><span class="sep">/</span><span class="current">Om</span>
     </nav>
 
     <section class="hero">
-      <h1>Om <span>Dekket</span></h1>
+      <h1>Om</h1>
       <p>Et gratis verktøy for å hjelpe deg finne forsikringene du faktisk trenger.</p>
     </section>
     <section class="seo-section">
@@ -54,7 +57,7 @@
         <h2>Finn forsikringene du trenger</h2>
         <p>Kryss av din livssituasjon og få en personlig oversikt – raskt og gratis.</p>
       </div>
-      <a href="/sjekk" class="cta-white">Finn forsikringer →</a>
+      <a href="/finn-forsikringer" class="cta-white">Finn forsikringer →</a>
     </div>
 
   </main>

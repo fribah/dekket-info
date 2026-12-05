@@ -24,10 +24,13 @@
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
-        <a href="/selskaper">Selskaper</a>
-        <a href="/om">Om</a>
-        <a href="/sjekk" class="btn">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -94,6 +97,7 @@
     <!-- ── UFØREFORSIKRING ── -->
     <section class="seo-section">
       <h2>Uføreforsikring</h2>
+      <p>Uføreforsikring har nå <a href="/forsikringer/uforeforsikring">sin egen side</a> med mer om hva den dekker og hva NAV gir.</p>
       <p>Uføreforsikring gir deg månedlig utbetaling hvis du ikke lenger kan jobbe på grunn av sykdom eller skade. NAV gir uføretrygd, men den erstatter sjelden mer enn 66 % av inntekten – og ikke mer enn 6G. Med forsikring fyller du gapet.</p>
 
       <div class="rec-box" style="margin-top:20px;">
@@ -170,7 +174,7 @@
         <h2>Finn alle forsikringene du trenger</h2>
         <p>Kryss av din livssituasjon og se en komplett oversikt – inkludert hva du kan ha via jobb.</p>
       </div>
-      <a href="/sjekk" class="cta-white">Finn forsikringer →</a>
+      <a href="/finn-forsikringer" class="cta-white">Finn forsikringer →</a>
     </div>
 
   </main>

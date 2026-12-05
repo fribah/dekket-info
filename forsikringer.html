@@ -36,10 +36,13 @@
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
-        <a href="/selskaper">Selskaper</a>
-        <a href="/om">Om</a>
-        <a href="/sjekk" class="btn">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -55,7 +58,7 @@
     <section class="hero">
       <h1>Alle forsikringer</h1>
       <p>Hva de dekker, hvem som trenger dem og hva de koster. Vil du vite hvilke du bør ha, tar sjekken to minutter.</p>
-      <p style="margin-top:24px;"><a href="/sjekk" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:24px;"><a href="/finn-forsikringer" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- ── Tips (fra original App.jsx) ── -->
@@ -86,6 +89,22 @@
         <a href="/forsikringer/reiseforsikring" class="card">
           <h3>Reiseforsikring</h3>
           <p>Dekker sykdom, avbestilling og tap av bagasje. Sjekk om kredittkort eller fagforening allerede dekker noe.</p>
+        </a>
+        <a href="/forsikringer/uforeforsikring" class="card">
+          <h3>Uføreforsikring</h3>
+          <p>Gir deg penger hvis du blir varig for syk til å jobbe. NAV dekker omtrent 66 prosent av inntekten.</p>
+        </a>
+        <a href="/forsikringer/husforsikring" class="card">
+          <h3>Husforsikring</h3>
+          <p>Dekker selve bygningen ved brann, vannskade og naturskade. Banken krever den som regel hvis du har boliglån.</p>
+        </a>
+        <a href="/forsikringer/hytteforsikring" class="card">
+          <h3>Hytteforsikring</h3>
+          <p>Husforsikring for fritidsboligen. Viktig fordi hytta ofte står tom.</p>
+        </a>
+        <a href="/forsikringer/elsparkesykkelforsikring" class="card">
+          <h3>Elsparkesykkelforsikring</h3>
+          <p>Ansvarsforsikring er påkrevd hvis du eier egen elsparkesykkel.</p>
         </a>
         <a href="/forsikringer/barneforsikring" class="card">
           <h3>Barneforsikring</h3>

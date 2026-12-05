@@ -23,7 +23,7 @@ document.querySelectorAll('[data-antall-selskaper]').forEach((el) => {
 });
 
 const main = document.querySelector('[data-forsikring]');
-const alle = (main && data.priser[main.dataset.forsikring]) || [];
+const alle = (main && data.priser[main.dataset.prisFra || main.dataset.forsikring]) || [];
 
 // «Et godt valg»-boksen øverst på siden
 main?.querySelectorAll('.rec-box').forEach((boks) => {
@@ -38,7 +38,7 @@ main?.querySelectorAll('.rec-box').forEach((boks) => {
 
 // Pristabell, billigst først, med anbefalt selskap uthevet
 main?.querySelectorAll('[data-pristabell]').forEach((plass) => {
-  const variant = plass.dataset.variant;
+  const variant = plass.dataset.variant || main.dataset.prisVariant;
   const liste = variant ? alle.filter((p) => p.variant === variant) : alle;
   const anbefalt = norm(plass.dataset.anbefalt);
   if (!liste.length) {

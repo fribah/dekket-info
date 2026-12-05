@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-04T20:15:54.183Z",
+  "oppdatert": "2026-12-05T11:24:52.080Z",
   "kilde": "mal",
   "situasjoner": [
     {
@@ -112,7 +112,7 @@
       ],
       "prisLav": 30,
       "prisHoy": 60,
-      "side": null
+      "side": "forsikringer/elsparkesykkelforsikring"
     },
     {
       "id": "innbo",
@@ -157,7 +157,7 @@
       ],
       "prisLav": 700,
       "prisHoy": 1100,
-      "side": null
+      "side": "forsikringer/husforsikring"
     },
     {
       "id": "hytte",
@@ -176,7 +176,7 @@
       ],
       "prisLav": 300,
       "prisHoy": 500,
-      "side": null
+      "side": "forsikringer/hytteforsikring"
     },
     {
       "id": "reise",
@@ -219,7 +219,7 @@
       ],
       "prisLav": 200,
       "prisHoy": 320,
-      "side": "forsikringer/helseforsikring"
+      "side": "forsikringer/uforeforsikring"
     },
     {
       "id": "liv",

@@ -14,6 +14,10 @@ const FORSIKRING = {
   ulykke: ['Ulykkesforsikring', '/forsikringer/ulykkesforsikring'],
   dyr: ['Dyreforsikring', '/forsikringer/dyreforsikring'],
   sykkel: ['Sykkelforsikring', '/forsikringer/sykkelforsikring'],
+  ufore: ['Uføreforsikring', '/forsikringer/uforeforsikring'],
+  hus: ['Husforsikring', '/forsikringer/husforsikring'],
+  hytte: ['Hytteforsikring', '/forsikringer/hytteforsikring'],
+  spark: ['Elsparkesykkelforsikring', '/forsikringer/elsparkesykkelforsikring'],
 };
 const VARIANT = { ansvar: 'ansvar', delkasko: 'delkasko', kasko: 'kasko', behandling: 'behandling', uforhet: 'uføre', kritisk_sykdom: 'kritisk sykdom', hund: 'hund', katt: 'katt' };
 const forsNavn = (id) => FORSIKRING[id]?.[0] ?? data.forsikringer.find((f) => f.id === id)?.navn ?? id;
@@ -49,10 +53,13 @@ function side({ tittel, beskrivelse, kanonisk, innhold }) {
     <div class="container site-header-inner">
       <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
       <nav class="site-nav" aria-label="Hovedmeny">
-        <a href="/forsikringer">Alle forsikringer</a>
-        <a href="/selskaper" aria-current="page">Selskaper</a>
-        <a href="/om">Om</a>
-        <a href="/sjekk" class="btn">Finn forsikringer</a>
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer">Alle forsikringer</a>
+          <a href="/selskaper" aria-current="page">Selskaper</a>
+          <a href="/om">Om</a>
+        </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -133,7 +140,7 @@ for (const s of data.selskaper) {
         <h2>Har du forsikring hos ${esc(s.navn)}?</h2>
         <p>Sjekk om du betaler for mye, og om kredittkortet, fagforeningen eller jobben allerede dekker noe av det samme.</p>
       </div>
-      <a href="/sjekk" class="cta-white">Finn forsikringer →</a>
+      <a href="/finn-forsikringer" class="cta-white">Finn forsikringer →</a>
     </div>`;
 
   await writeFile(`selskaper/${s.id}.html`, side({
@@ -168,14 +175,14 @@ ${kort}
         <h2>Hvilke forsikringer trenger du?</h2>
         <p>Kryss av det som gjelder deg, og se hva du bør ha, om du betaler for mye og om noe er dobbelt.</p>
       </div>
-      <a href="/sjekk" class="cta-white">Finn forsikringer →</a>
+      <a href="/finn-forsikringer" class="cta-white">Finn forsikringer →</a>
     </div>`,
 }), 'utf8');
 
 // Sitemap med alle sider som faktisk finnes
 const { readdir } = await import('node:fs/promises');
 const forsikringssider = (await readdir('forsikringer')).filter((f) => f.endsWith('.html')).map((f) => '/forsikringer/' + f.replace('.html', ''));
-const urler = ['/', '/sjekk', '/forsikringer', ...forsikringssider, '/selskaper', ...data.selskaper.map((s) => '/selskaper/' + s.id), '/om'];
+const urler = ['/', '/finn-forsikringer', '/forsikringer', ...forsikringssider, '/selskaper', ...data.selskaper.map((s) => '/selskaper/' + s.id), '/om'];
 await writeFile('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urler.map((u) => `  <url><loc>https://dekket.info${u}</loc></url>`).join(String.fromCharCode(10))}
