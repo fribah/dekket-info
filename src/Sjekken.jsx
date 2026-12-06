@@ -5,6 +5,10 @@ const KILDE_NAVN = { har_ikke: 'Har ikke', egen: 'Egen avtale', kort: 'Kredittko
 const EKSKLUSIV = new Set(['har_ikke', 'vet_ikke']);
 const NIVAA_TEKST = { lov: 'Lovpålagt', bor: 'Bør ha' };
 const TALL = ['ingen', 'én', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti'];
+// Konkrete kilder fra arket (kort, fagforeninger), uten eksempelrader
+const KILDER = (data.kilder || []).filter((k) => !k.id.startsWith('eksempel') && !k.navn.startsWith('['));
+const kilderFor = (type, fid) => KILDER.filter((k) => k.type === type && k.dekker.includes(fid));
+const VELG_TEKST = { kort: 'Hvilket kort?', fagforening: 'Hvilken fagforening?', jobb: 'Hvilken ordning?' };
 const ord = (n) => TALL[n] ?? String(n);
 const stor = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const kr = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kr';
@@ -32,6 +36,8 @@ export default function Sjekken() {
   const [valgt, setValgt] = useState({});
   const [svar, setSvar] = useState({});   // { forsikringId: ['egen', 'kort'] }
   const [pris, setPris] = useState({});   // { forsikringId: '180' }
+  const [hvilken, setHvilken] = useState({}); // { 'reise:kort': 'dnb_mastercard' }
+  const valgtKilde = (fid, type) => KILDER.find((k) => k.id === hvilken[`${fid}:${type}`]);
 
   const veksleSituasjon = (id) => setValgt((v) => ({ ...v, [id]: !v[id] }));
   const veksleKilde = (fid, k) => setSvar((alle) => {
@@ -66,8 +72,9 @@ export default function Sjekken() {
       const andre = s.filter((x) => x !== 'egen');
       const egen = s.includes('egen');
       if ((egen && andre.length) || andre.length > 1) {
-        const kilder = s.map((x) => KILDE_NAVN[x].toLowerCase()).join(' og ');
+        const kilder = s.map((x) => valgtKilde(f.id, x)?.navn || KILDE_NAVN[x].toLowerCase()).join(' og ');
         let tekst = `Du har den både fra ${kilder}.`;
+        if (f.id === 'reise' && s.includes('kort')) tekst += ' Kortet dekker bare reiser du betaler med det, så sjekk vilkårene før du sier opp.';
         if (egen && p) { r.spar += p * 12; tekst += ` Opptil ${kr(p * 12)} i året å spare hvis dekningen er lik.`; }
         else tekst += ' Sjekk om dekningen overlapper.';
         r.dobbelt.push({ f, tekst });
@@ -82,7 +89,7 @@ export default function Sjekken() {
       r.ok.push(f);
     }
     return r;
-  }, [anbefalt, svar, pris]);
+  }, [anbefalt, svar, pris, hvilken]);
 
   // Navn i løpende tekst: «uføreforsikring», «bil- og innboforsikring» osv.
   const navnListe = (fs) => {
@@ -176,6 +183,29 @@ export default function Sjekken() {
                         </button>
                       ))}
                     </div>
+                    {s.filter((k) => VELG_TEKST[k] && kilderFor(k, f.id).length).map((k) => {
+                      const nøkkel = `${f.id}:${k}`;
+                      const valgtK = valgtKilde(f.id, k);
+                      return (
+                        <div className="rec-own rec-kilde" key={k}>
+                          <label>{VELG_TEKST[k]}
+                            <select value={hvilken[nøkkel] || ''} onChange={(e) => setHvilken((h) => ({ ...h, [nøkkel]: e.target.value }))}>
+                              <option value="">Velg …</option>
+                              {kilderFor(k, f.id).map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
+                              <option value="annet">Annet / finner ikke</option>
+                            </select>
+                          </label>
+                          {valgtK && (
+                            <p className="kilde-vilkar">
+                              {valgtK.vilkar}{' '}
+                              {valgtK.lenke && <a href={valgtK.lenke} target="_blank" rel="noopener noreferrer">Les vilkårene <span aria-hidden="true">↗</span></a>}
+                              {valgtK.sistSjekket && <span className="kilde-dato"> Sjekket {valgtK.sistSjekket.split('-').reverse().join('.')}.</span>}
+                            </p>
+                          )}
+                          {hvilken[nøkkel] === 'annet' && <p className="kilde-vilkar">Da vet vi ikke hva den dekker. Se vilkårene i nettbanken eller hos {k === 'kort' ? 'kortutstederen' : 'fagforeningen'}.</p>}
+                        </div>
+                      );
+                    })}
                     {s.includes('egen') && (
                       <div className="rec-own">
                         <label>Du betaler (kr i måneden)

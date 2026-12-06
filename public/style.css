@@ -240,6 +240,11 @@ a:hover { color: #000; background: var(--neon-tint); }
 .rec-own input { width: 160px; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--choice); background: var(--bg); font: inherit; font-weight: 400; color: inherit; }
 .rec-own input:focus { border-color: var(--ink); }
 .rec-own p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.rec-own select { min-height: 44px; min-width: 260px; max-width: 100%; padding: 8px 12px; border: 1.5px solid var(--choice); background: var(--bg); font: inherit; font-weight: 400; color: inherit; border-radius: 0; }
+.rec-own select:focus { border-color: var(--ink); }
+.rec-kilde { flex-direction: column; align-items: stretch; }
+.rec-own p.kilde-vilkar { margin: 0; color: var(--body); line-height: 1.5; max-width: 640px; }
+.kilde-dato { color: var(--muted); }
 .maybe { background: var(--gray); padding: 4px 24px; }
 .maybe > div { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--divider); }
 .maybe > div:last-child { border-bottom: 0; }
@@ -306,7 +311,7 @@ a:hover { color: #000; background: var(--neon-tint); }
   .card h3, .linkcard .title, .card p, .linkcard .sub { padding-right: 48px; }
   .sjekk-main, .sjekk-aside { flex-basis: 100%; }
   .answer .headline { font-size: 26px; }
-  .rec-own input { width: 100%; }
+  .rec-own input, .rec-own select { width: 100%; min-width: 0; }
   .rec-own label { flex: 1 1 100%; }
   .site-footer .container { flex-direction: column; }
 }
@@ -336,3 +341,8 @@ a:hover { color: #000; background: var(--neon-tint); }
 .pristabell tbody tr:hover td { background: var(--bg); border-bottom-color: transparent; }
 .pristabell tbody tr.anbefalt:hover td { background: var(--neon-tint); }
 .pristabell tbody tr:focus-within { box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
+
+/* Kredittkort-tabellen: lang tekst i midten */
+.korttabell td.vilkar { white-space: normal; min-width: 320px; font-size: 14px; line-height: 1.5; color: var(--body); }
+.korttabell td.selskap { min-width: 140px; }
+@media (max-width: 640px) { .korttabell td.vilkar { min-width: 240px; } }

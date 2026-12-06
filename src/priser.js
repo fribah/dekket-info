@@ -62,3 +62,24 @@ main?.querySelectorAll('[data-pristabell]').forEach((plass) => {
       <tbody>${rader}</tbody></table></div>
     <p class="pris-disclaimer"><strong>Din pris blir en annen.</strong> Prisene er tilbud hentet for <a href="/#h-profil">én bestemt profil</a>. Forsikringspriser er personlige og avhenger blant annet av alder, bosted og skadehistorikk.</p>`;
 });
+
+// Kilder (kredittkort, fagforeninger) som dekker forsikringen, med lenke til vilkårene
+const kilder = (data.kilder || []).filter((k) => !k.id.startsWith('eksempel') && !k.navn.startsWith('['));
+const DATO = (s) => (s ? s.split('-').reverse().join('.') : '');
+document.querySelectorAll('[data-korttabell]').forEach((plass) => {
+  const liste = kilder
+    .filter((k) => k.type === (plass.dataset.type || 'kort') && k.dekker.includes(plass.dataset.dekker))
+    .sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+  if (!liste.length) { plass.innerHTML = '<p class="tips">Vi har ikke samlet vilkår for dette ennå.</p>'; return; }
+  const rader = liste.map((k) => `<tr>
+      <td class="selskap">${esc(k.navn)}</td>
+      <td class="vilkar">${esc(k.vilkar)}</td>
+      <td>${k.lenke ? `<a href="${esc(k.lenke)}" target="_blank" rel="noopener noreferrer">Vilkår <span aria-hidden="true">↗</span></a>` : ''}</td>
+    </tr>`).join('');
+  const sist = liste.map((k) => k.sistSjekket).filter(Boolean).sort().pop();
+  plass.innerHTML = `<div class="pristabell-wrap"><table class="pristabell korttabell">
+      <caption class="visually-hidden">Kredittkort med reiseforsikring og hva de krever</caption>
+      <thead><tr><th scope="col">Kort</th><th scope="col">Hva kortet krever og dekker</th><th scope="col"><span class="visually-hidden">Lenke</span></th></tr></thead>
+      <tbody>${rader}</tbody></table></div>
+    <p class="pris-disclaimer"><strong>Les alltid vilkårene.</strong> Dette er et sammendrag${sist ? `, sjekket ${DATO(sist)}` : ''}. Vilkårene endres, og det er de som gjelder.</p>`;
+});
