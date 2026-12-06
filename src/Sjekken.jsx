@@ -7,7 +7,9 @@ const NIVAA_TEKST = { lov: 'Lovpålagt', bor: 'Bør ha' };
 const TALL = ['ingen', 'én', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti'];
 // Konkrete kilder fra arket (kort, fagforeninger), uten eksempelrader
 const KILDER = (data.kilder || []).filter((k) => !k.id.startsWith('eksempel') && !k.navn.startsWith('['));
-const kilderFor = (type, fid) => KILDER.filter((k) => k.type === type && k.dekker.includes(fid));
+// Med i listen: de som dekker forsikringen, og de som ikke dekker noe (så svaret kan si «den har ikke dette»)
+const kilderFor = (type, fid) => KILDER.filter((k) => k.type === type && (k.dekker.includes(fid) || !k.dekker.length))
+  .sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
 const VELG_TEKST = { kort: 'Hvilket kort?', fagforening: 'Hvilken fagforening?', jobb: 'Hvilken ordning?' };
 const ord = (n) => TALL[n] ?? String(n);
 const stor = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -64,9 +66,13 @@ export default function Sjekken() {
   const resultat = useMemo(() => {
     const r = { mangler: [], dobbelt: [], dyrt: [], sjekk: [], ok: [], ubesvart: 0, spar: 0 };
     for (const f of anbefalt) {
-      const s = svar[f.id] || [];
+      const valgte = svar[f.id] || [];
+      // Kilder brukeren har valgt, men som ikke dekker denne forsikringen, teller ikke
+      const ikkeDekket = valgte.map((x) => valgtKilde(f.id, x)).filter((k) => k && !k.dekker.includes(f.id));
+      const s = valgte.filter((x) => { const k = valgtKilde(f.id, x); return !k || k.dekker.includes(f.id); });
       const p = Number(String(pris[f.id] || '').replace(/[^\d]/g, '')) || null;
-      if (!s.length) { r.ubesvart++; continue; }
+      if (!valgte.length) { r.ubesvart++; continue; }
+      if (!s.length) { r.mangler.push({ f, tekst: `${ikkeDekket.map((k) => k.navn).join(' og ')} har ikke ${f.navn.toLowerCase()} med. Da har du den bare hvis du har kjøpt den selv.` }); continue; }
       if (s.includes('har_ikke')) { r.mangler.push({ f, tekst: f.nivaa === 'lov' ? 'Lovpålagt. Du må ha den.' : f.hvorfor.replace(/^Fordi du/, 'Du') }); continue; }
       if (s.includes('vet_ikke')) { r.sjekk.push({ f, tekst: 'Spør arbeidsgiver eller fagforening, eller se i nettbanken.' }); continue; }
       const andre = s.filter((x) => x !== 'egen');
@@ -195,6 +201,7 @@ export default function Sjekken() {
                               <option value="annet">Annet / finner ikke</option>
                             </select>
                           </label>
+                          {valgtK && !valgtK.dekker.includes(f.id) && <p className="kilde-vilkar"><strong>{valgtK.navn} har ikke {f.navn.toLowerCase()} med.</strong></p>}
                           {valgtK && (
                             <p className="kilde-vilkar">
                               {valgtK.vilkar}{' '}

@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-06T10:02:38.353Z",
+  "oppdatert": "2026-12-06T10:11:33.798Z",
   "kilde": "mal",
   "situasjoner": [
     {
@@ -466,6 +466,217 @@
       ],
       "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker husstanden eller deg og inntil 3 medreisende. Vilkårene vi fant er fra 2019 og må sjekkes.",
       "lenke": "https://edge.sitecorecloud.io/zurichinsurf8c0-zwpshared-prod-d824/media/project/zurich-headless/nordics/docs/handelsbanken-no/handelsbanken-norge_gold_2019.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "kort_instabank",
+      "type": "kort",
+      "navn": "Instabank kredittkort",
+      "dekker": [],
+      "vilkar": "Kortet har ikke reiseforsikring inkludert.",
+      "lenke": "https://instabank.no/kredittkort/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_fagforbundet",
+      "type": "fagforening",
+      "navn": "Fagforbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. Uføre-, livs- og ulykkesforsikringen legges på med reservasjonsrett, men koster ekstra og telles ikke her.",
+      "lenke": "https://www.lofavor.no/doc/11_Fagforbundet_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_fellesforbundet",
+      "type": "fagforening",
+      "navn": "Fellesforbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring (ca. 112 000 kr ved død) og fritidsulykke for deg selv, men de erstatter ikke en vanlig livs- eller ulykkesforsikring.",
+      "lenke": "https://www.lofavor.no/doc/02_FF_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_hk",
+      "type": "fagforening",
+      "navn": "Handel og Kontor (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring (ca. 112 000 kr ved død) og fritidsulykke for deg selv.",
+      "lenke": "https://hk.no/shared-files/6888",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_elogit",
+      "type": "fagforening",
+      "navn": "EL og IT Forbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet. Reiseforsikring, uføre- og gruppelivsforsikring legges også på med reservasjonsrett. Sjekk om du har reservert deg og om du betaler ekstra for dem.",
+      "lenke": "https://www.lofavor.no/doc/14_ELogIT_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_naf",
+      "type": "fagforening",
+      "navn": "Norsk Arbeidsmandsforbund (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring og fritidsulykke for deg selv.",
+      "lenke": "https://arbeidsmandsforbundet.no/bli-medlem/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nnn",
+      "type": "fagforening",
+      "navn": "NNN (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring og fritidsulykke for deg selv.",
+      "lenke": "https://www.lofavor.no/doc/03_NNN_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_utdanningsforbundet",
+      "type": "fagforening",
+      "navn": "Utdanningsforbundet (Unio)",
+      "dekker": [
+        "liv",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen legges automatisk på nye medlemmer og koster ekstra (1 200 kr i året i 2026). Den gir livsforsikring på 5 G og ulykkesforsikring for familien. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.utdanningsforbundet.no/forsikring-og-medlemsfordeler/forsikringer/grunnforsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nsf",
+      "type": "fagforening",
+      "navn": "Norsk Sykepleierforbund (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Livsforsikringspakken (KLP) legges automatisk på nye medlemmer og koster 204 kr i måneden. Den gir 600 000 kr ved død, uførekapital og ulykkesforsikring for familien. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.nsf.no/sites/default/files/2026-08/nsf-1413767-v1-2026_nsfs_livsforsikringspakke.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_forskerforbundet",
+      "type": "fagforening",
+      "navn": "Forskerforbundet (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen gjelder alle ordinære medlemmer og koster rundt 220 kr i måneden. Den gir livsforsikring på 6 G, uføreforsikring, kritisk sykdom og familieulykke. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.forskerforsikring.no/forsikringer/meg-og-mine/grunnforsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_pf",
+      "type": "fagforening",
+      "navn": "Politiets Fellesforbund (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "PF Grunnforsikringer legges automatisk på og koster 259 kr i måneden. De gir 1 mill. kr ved død (synker etter 50 år), uførekapital, ulykke og kritisk sykdom. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.pfforsikring.no/forsikringer/meg-og-mine/pf-obligatoriske/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_lederne",
+      "type": "fagforening",
+      "navn": "Lederne",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen gir familieulykke og en liten sum ved død. Ledernepakken legges automatisk på med reservasjonsrett og koster 210 kr i måneden: inntil 500 000 kr ved død og inntil 400 000 kr ved uførhet. Innbo og reise må kjøpes.",
+      "lenke": "https://lederne.no/content/uploads/2026/02/Lederne-brosjyre_205x275_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_delta",
+      "type": "fagforening",
+      "navn": "Delta (YS)",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris på YS-forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.delta.no/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_parat",
+      "type": "fagforening",
+      "navn": "Parat (YS)",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris på YS-forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.parat.com/medlemsfordeler/medlemspris-pa-forsikring-hos-gjensidige/139418",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_tekna",
+      "type": "fagforening",
+      "navn": "Tekna",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med for yrkesaktive medlemmer. Du får medlemspris på forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.tekna.no/medlemsfordeler/forsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_econa",
+      "type": "fagforening",
+      "navn": "Econa",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris gjennom Econa Forsikring (Landkreditt fra 2027), men må kjøpe dem selv.",
+      "lenke": "https://www.econa.no/medlemsfordeler/forsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_juristforbundet",
+      "type": "fagforening",
+      "navn": "Juristforbundet",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger varig med medlemskapet. Nye medlemmer får gratis innbo i 6 måneder. Andre forsikringer kjøpes til medlemspris.",
+      "lenke": "https://www.juristforbundet.no/medlemskap/forsikring-bank-og-pensjon/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_samfunnsviterne",
+      "type": "fagforening",
+      "navn": "Samfunnsviterne",
+      "dekker": [],
+      "vilkar": "Ingen person- eller reiseforsikring følger med medlemskapet. Du får medlemspris, men må kjøpe dem selv.",
+      "lenke": "https://www.samfunnsviterne.no/medlemsfordeler/forsikre-krisene-i-livet-ditt",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_legeforeningen",
+      "type": "fagforening",
+      "navn": "Den norske legeforening",
+      "dekker": [],
+      "vilkar": "Ingen innbo-, reise-, liv- eller ulykkesforsikring følger med medlemskapet. Ansvarsforsikringen er frivillig.",
+      "lenke": "https://www.legeforeningen.no/medlem/medlemsfordeler/ansvarsforsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nito",
+      "type": "fagforening",
+      "navn": "NITO",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med for yrkesaktive medlemmer, bare gratis legehjelp på telefon. Forsikringer kjøpes til medlemspris hos Tryg.",
+      "lenke": "https://www.nito.no/medlemskap-og-fordeler/medlemsfordeler/",
       "sistSjekket": "2026-12-06"
     }
   ],

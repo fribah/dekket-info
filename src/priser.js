@@ -71,6 +71,7 @@ document.querySelectorAll('[data-korttabell]').forEach((plass) => {
     .filter((k) => k.type === (plass.dataset.type || 'kort') && k.dekker.includes(plass.dataset.dekker))
     .sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
   if (!liste.length) { plass.innerHTML = '<p class="tips">Vi har ikke samlet vilkår for dette ennå.</p>'; return; }
+  const erKort = (plass.dataset.type || 'kort') === 'kort';
   const rader = liste.map((k) => `<tr>
       <td class="selskap">${esc(k.navn)}</td>
       <td class="vilkar">${esc(k.vilkar)}</td>
@@ -78,8 +79,8 @@ document.querySelectorAll('[data-korttabell]').forEach((plass) => {
     </tr>`).join('');
   const sist = liste.map((k) => k.sistSjekket).filter(Boolean).sort().pop();
   plass.innerHTML = `<div class="pristabell-wrap"><table class="pristabell korttabell">
-      <caption class="visually-hidden">Kredittkort med reiseforsikring og hva de krever</caption>
-      <thead><tr><th scope="col">Kort</th><th scope="col">Hva kortet krever og dekker</th><th scope="col"><span class="visually-hidden">Lenke</span></th></tr></thead>
+      <caption class="visually-hidden">${erKort ? 'Kredittkort med forsikring og hva de krever' : 'Fagforeninger med forsikring i medlemskapet'}</caption>
+      <thead><tr><th scope="col">${erKort ? 'Kort' : 'Fagforening'}</th><th scope="col">${erKort ? 'Hva kortet krever og dekker' : 'Hva som følger med'}</th><th scope="col"><span class="visually-hidden">Lenke</span></th></tr></thead>
       <tbody>${rader}</tbody></table></div>
-    <p class="pris-disclaimer"><strong>Les alltid vilkårene.</strong> Dette er et sammendrag${sist ? `, sjekket ${DATO(sist)}` : ''}. Vilkårene endres, og det er de som gjelder.</p>`;
+    <p class="pris-disclaimer"><strong>Les alltid vilkårene.</strong> Dette er et sammendrag${sist ? `, sjekket ${DATO(sist)}` : ''}. Vilkårene endres, og det er de som gjelder.${erKort ? '' : ' Er du ikke med i listen, følger det trolig ingen slik forsikring med medlemskapet ditt.'}</p>`;
 });
