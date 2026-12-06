@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-05T11:24:52.080Z",
+  "oppdatert": "2026-12-06T10:02:38.353Z",
   "kilde": "mal",
   "situasjoner": [
     {
@@ -324,7 +324,151 @@
       "side": "forsikringer/dyreforsikring"
     }
   ],
-  "kilder": [],
+  "kilder": [
+    {
+      "id": "dnb_mastercard",
+      "type": "kort",
+      "navn": "DNB Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr.",
+      "lenke": "https://dokument.fremtind.no/documents/bevis-reiseforsikring-dnb-mastercard.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "dnb_saga_gull",
+      "type": "kort",
+      "navn": "SAGA Gull Mastercard (DNB)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr.",
+      "lenke": "https://dokument.fremtind.no/documents/bevis-reiseforsikring-dnb-saga-gull-mastercard.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "sas_eurobonus",
+      "type": "kort",
+      "navn": "SAS EuroBonus World Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reisen må starte og slutte i Norden, og de første 90 dagene dekkes. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 20 000 kr per person, egenandel 500 kr.",
+      "lenke": "https://www.tryg.no/sites/default/files/download/pdf/2025-07/TRYG-N_Reise-avbestillingsforsikring_SAS-Eurobonus-World-Mastercard_RF03-1912-02_jun25_AA.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "remember_black",
+      "type": "kort",
+      "navn": "re:member black",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transport og hotell betalt med kortet. Reiser inntil 90 dager. Dekker deg, ektefelle eller samboer og barn under 21 år, eller inntil 3 medreisende. Avbestilling 20 000 kr per person, egenandel 500 kr.",
+      "lenke": "https://www.remember.no/globalassets/norge/dokument/forsikringer/reiseforsikring/forsikringsbevis-reise--og-avbestillingsforsikring-remember-kredittkort-01.04.2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "coop_mastercard",
+      "type": "kort",
+      "navn": "Coop Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 50 000 kr, egenandel 500 kr. Dekker også egenandel på leiebil inntil 12 000 kr.",
+      "lenke": "https://assets.eu.ctfassets.net/69zmfo9ko3qk/59IFzWaQZ1k43omBGOzOac/e1343a02f52f6d955f7cf261591753c6/Reiseforsikringsbevis_COOP_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "bank_norwegian",
+      "type": "kort",
+      "navn": "Bank Norwegian Visa",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 75 % av transport og overnatting betalt med kortet (reiser bestilt fra 1. august 2026). Bare de første 45 dagene dekkes. Dekker deg, ektefelle eller samboer og barn, men ikke andre medreisende. Avbestilling 25 000 kr per person, egenandel 2 000 kr.",
+      "lenke": "https://www.banknorwegian.no/Documents/NO/creditcard/Travel_insurance_terms_Tryg_NO.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "trumf",
+      "type": "kort",
+      "navn": "Trumf Kredittkort (Visa)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten, eller av reisen med overnatting, betalt med kortet. Reiser inntil 60 dager. Dekker husstanden og inntil 3 medreisende, maks 5 personer. Avbestilling 15 000 kr per person.",
+      "lenke": "https://www.trumf.no/filer/7ba2825ac53386413e7cef9217dd3889480fee29",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "morrow",
+      "type": "kort",
+      "navn": "Morrow Bank kredittkort (tidligere Komplett Bank)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, ektefelle eller samboer og hjemmeboende barn under 23 år, eller inntil 3 medreisende. Avbestilling 200 000 kr, egenandel 1 500 kr. Dekker også egenandel på leiebil inntil 20 000 kr.",
+      "lenke": "https://cdn.sanity.io/files/rdsuiejb/prod2024q3copy/a1683e2e89193e72355d280d8c50084e396ace55.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "sparebank1",
+      "type": "kort",
+      "navn": "SpareBank 1 Kredittkort",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr. Egenandel på leiebil inntil 12 000 kr hvis leien er betalt med kortet.",
+      "lenke": "https://www.sparebank1.no/content/dam/SB1/vedlegg/vilkar/Kort/Reiseforsikringsbevis_SB1_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "nordea_gold",
+      "type": "kort",
+      "navn": "Nordea Gold",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende, men ikke personer over 75 år. Avbestilling 20 000 kr per person.",
+      "lenke": "https://www.nordea.no/Images/152-434027/Tryg-reise-avbestillingsforsikring-nordea-gold.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "nordea_premium",
+      "type": "kort",
+      "navn": "Nordea Premium",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Bare for Premium-kunder. Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 30 000 kr per person. Egenandel på leiebil inntil 10 000 kr hvis leien er betalt med kortet.",
+      "lenke": "https://www.nordea.no/Images/152-434026/Tryg-reise-avbestillingsforsikring-nordea-premium.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "storebrand",
+      "type": "kort",
+      "navn": "Storebrand Kredittkort",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transport eller overnatting betalt med kortet. Reiser inntil 90 dager. Dekker husstanden (barn under 25 år) eller deg og inntil 3 medreisende. Avbestilling inntil 100 000 kr, ingen egenandel.",
+      "lenke": "https://www.storebrand.no/privat/bank-og-lan/kredittkort/reiseforsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "handelsbanken_gold",
+      "type": "kort",
+      "navn": "Handelsbanken Gold",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker husstanden eller deg og inntil 3 medreisende. Vilkårene vi fant er fra 2019 og må sjekkes.",
+      "lenke": "https://edge.sitecorecloud.io/zurichinsurf8c0-zwpshared-prod-d824/media/project/zurich-headless/nordics/docs/handelsbanken-no/handelsbanken-norge_gold_2019.pdf",
+      "sistSjekket": "2026-12-06"
+    }
+  ],
   "priser": {
     "bil": [
       {
