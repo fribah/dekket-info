@@ -99,8 +99,8 @@ for (const s of data.selskaper) {
   const forsikringer = [...new Set(rader.map((r) => r.fid))];
   oversikt.push({ s, antall: forsikringer.length, navnene: forsikringer.map(forsNavn) });
 
-  const tabell = rader.length ? `<div class="pristabell-wrap"><table class="pristabell">
-      <caption class="visually-hidden">Priser hos ${esc(s.navn)}</caption>
+  const tabell = rader.length ? `<div class="pristabell-wrap" role="region" tabindex="0" aria-labelledby="pristabell-tittel"><table class="pristabell">
+      <caption id="pristabell-tittel" class="visually-hidden">Priser hos ${esc(s.navn)}</caption>
       <thead><tr><th scope="col">Forsikring</th><th scope="col">Produkt</th><th scope="col">Per måned</th><th scope="col">Per år</th><th scope="col">Plass</th><th scope="col">Hentet</th></tr></thead>
       <tbody>${rader.map((r) => {
         const { plass, av } = plassering(r.fid, r.variant, r.selskap);

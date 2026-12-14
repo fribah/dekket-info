@@ -366,3 +366,5 @@ fieldset.sit-group > legend { padding: 0; }
   .site-nav .btn { min-height: 48px; }
   .meny-knapp { width: 48px; height: 48px; }
 }
+.pristabell-wrap:focus-visible { outline-offset: 4px; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }

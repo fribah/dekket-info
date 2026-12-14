@@ -167,7 +167,7 @@ export default function Sjekken() {
           </div>
         </section>
 
-        <section aria-labelledby="s2" aria-live="polite">
+        <section aria-labelledby="s2">
           <h2 id="s2" className="step-title"><span className="n" aria-hidden="true">02</span>Dette bør du ha{anbefalt.length ? ` (${anbefalt.length})` : ''}</h2>
           {anbefalt.length ? (
             <>

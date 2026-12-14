@@ -10,6 +10,8 @@ const dato = (s) => {
   return m ? `${MND[Number(m[2]) - 1]} ${m[1]}` : (s || '');
 };
 const norm = (s) => String(s || '').toLowerCase().replace(/forsikring|\s+/g, '').trim();
+let tabellNr = 0;
+const nyId = () => `tabell-${++tabellNr}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const slug = (s) => s.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -56,8 +58,9 @@ main?.querySelectorAll('[data-pristabell]').forEach((plass) => {
       <td>${p.lenke ? `<a href="${esc(p.lenke)}" target="_blank" rel="noopener noreferrer">Til selskapet <span aria-hidden="true">↗</span></a>` : ''}</td>
     </tr>`;
   }).join('');
-  plass.innerHTML = `<div class="pristabell-wrap"><table class="pristabell">
-      <caption class="visually-hidden">Priser per selskap, billigst først</caption>
+  const id = nyId();
+  plass.innerHTML = `<div class="pristabell-wrap" role="region" tabindex="0" aria-labelledby="${id}"><table class="pristabell">
+      <caption id="${id}" class="visually-hidden">Priser per selskap, billigst først</caption>
       <thead><tr><th scope="col">Selskap</th><th scope="col">Produkt</th><th scope="col">Per måned</th><th scope="col">Per år</th><th scope="col">Hentet</th><th scope="col"><span class="visually-hidden">Lenke</span></th></tr></thead>
       <tbody>${rader}</tbody></table></div>
     <p class="pris-disclaimer"><strong>Din pris blir en annen.</strong> Prisene er tilbud hentet for <a href="/#h-profil">én bestemt profil</a>. Forsikringspriser er personlige og avhenger blant annet av alder, bosted og skadehistorikk.</p>`;
@@ -78,8 +81,9 @@ document.querySelectorAll('[data-korttabell]').forEach((plass) => {
       <td>${k.lenke ? `<a href="${esc(k.lenke)}" target="_blank" rel="noopener noreferrer">Vilkår <span aria-hidden="true">↗</span></a>` : ''}</td>
     </tr>`).join('');
   const sist = liste.map((k) => k.sistSjekket).filter(Boolean).sort().pop();
-  plass.innerHTML = `<div class="pristabell-wrap"><table class="pristabell korttabell">
-      <caption class="visually-hidden">${erKort ? 'Kredittkort med forsikring og hva de krever' : 'Fagforeninger med forsikring i medlemskapet'}</caption>
+  const id = nyId();
+  plass.innerHTML = `<div class="pristabell-wrap" role="region" tabindex="0" aria-labelledby="${id}"><table class="pristabell korttabell">
+      <caption id="${id}" class="visually-hidden">${erKort ? 'Kredittkort med forsikring og hva de krever' : 'Fagforeninger med forsikring i medlemskapet'}</caption>
       <thead><tr><th scope="col">${erKort ? 'Kort' : 'Fagforening'}</th><th scope="col">${erKort ? 'Hva kortet krever og dekker' : 'Hva som følger med'}</th><th scope="col"><span class="visually-hidden">Lenke</span></th></tr></thead>
       <tbody>${rader}</tbody></table></div>
     <p class="pris-disclaimer"><strong>Les alltid vilkårene.</strong> Dette er et sammendrag${sist ? `, sjekket ${DATO(sist)}` : ''}. Vilkårene endres, og det er de som gjelder.${erKort ? '' : ' Er du ikke med i listen, følger det trolig ingen slik forsikring med medlemskapet ditt.'}</p>`;
