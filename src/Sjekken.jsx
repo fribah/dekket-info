@@ -82,7 +82,7 @@ export default function Sjekken() {
         let tekst = `Du har den både fra ${kilder}.`;
         if (f.id === 'reise' && s.includes('kort')) tekst += ' Kortet dekker bare reiser du betaler med det, så sjekk vilkårene før du sier opp.';
         if (egen && p) { r.spar += p * 12; tekst += ` Opptil ${kr(p * 12)} i året å spare hvis dekningen er lik.`; }
-        else tekst += ' Sjekk om dekningen overlapper.';
+        else if (!(f.id === 'reise' && s.includes('kort'))) tekst += ' Sjekk om dekningen overlapper.';
         r.dobbelt.push({ f, tekst });
         continue;
       }
@@ -204,7 +204,7 @@ export default function Sjekken() {
                               <option value="annet">Annet / finner ikke</option>
                             </select>
                           </label>
-                          {valgtK && !valgtK.dekker.includes(f.id) && <p className="kilde-vilkar"><strong>{valgtK.navn} har ikke {f.navn.toLowerCase()} med.</strong></p>}
+                          {valgtK && !valgtK.dekker.includes(f.id) && valgtK.type !== 'kort' && <p className="kilde-vilkar"><strong>{valgtK.navn} har ikke {f.navn.toLowerCase()} med.</strong></p>}
                           {valgtK && (
                             <p className="kilde-vilkar">
                               {valgtK.vilkar}{' '}

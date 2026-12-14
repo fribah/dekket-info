@@ -355,7 +355,14 @@ a:hover { color: #000; background: var(--neon-tint); }
 /* Kredittkort-tabellen: lang tekst i midten */
 .korttabell td.vilkar { white-space: normal; min-width: 320px; font-size: 14px; line-height: 1.5; color: var(--body); }
 .korttabell td.selskap { min-width: 140px; }
-@media (max-width: 640px) { .korttabell td.vilkar { min-width: 240px; } }
+/* På mobil stables hver rad: kortnavn, tekst, lenke */
+@media (max-width: 640px) {
+  .korttabell thead { display: none; }
+  .korttabell, .korttabell tbody, .korttabell tr, .korttabell td { display: block; }
+  .korttabell tr { padding: 14px 0; border-bottom: 1px solid var(--divider); }
+  .korttabell td { padding: 2px 0; border: 0; min-width: 0 !important; }
+  .korttabell td.selskap { font-size: 17px; margin-bottom: 4px; }
+}
 
 /* Skjema: grupper uten standardramme, ingen iPhone-zoom, store nok trykkflater */
 fieldset.sit-group, fieldset.kilde-felt { border: 0; margin: 0; padding: 0; min-width: 0; }
