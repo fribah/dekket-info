@@ -153,8 +153,8 @@ export default function Sjekken() {
           <p className="muted">Velg alt som passer.</p>
           <div className="panel">
             {GRUPPER.map((g) => (
-              <div className="sit-group" key={g.navn} role="group" aria-label={g.navn}>
-                <p className="eyebrow">{g.navn}</p>
+              <fieldset className="sit-group" key={g.navn}>
+                <legend className="eyebrow">{g.navn}</legend>
                 <div className="chips">
                   {g.valg.map((s) => (
                     <button key={s.id} type="button" className="chip chip--tile" aria-pressed={!!valgt[s.id]} onClick={() => veksleSituasjon(s.id)}>
@@ -162,7 +162,7 @@ export default function Sjekken() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
             ))}
           </div>
         </section>
@@ -182,13 +182,16 @@ export default function Sjekken() {
                       <span className="rec-level"><span aria-hidden="true">● </span>{NIVAA_TEKST[f.nivaa]}</span>
                     </div>
                     <p className="rec-why">{f.hvorfor} {side && <a href={side}>Les mer<span className="visually-hidden"> om {f.navn.toLowerCase()}</span></a>}</p>
-                    <div className="chips" role="group" aria-label={`Hvor har du ${f.navn.toLowerCase()} fra?`}>
-                      {f.kilder.map((k) => (
-                        <button key={k} type="button" className="chip chip--src" aria-pressed={s.includes(k)} onClick={() => veksleKilde(f.id, k)}>
-                          {s.includes(k) && <span aria-hidden="true">✓</span>}{KILDE_NAVN[k]}
-                        </button>
-                      ))}
-                    </div>
+                    <fieldset className="kilde-felt">
+                      <legend className="visually-hidden">Hvor har du {f.navn.toLowerCase()} fra?</legend>
+                      <div className="chips">
+                        {f.kilder.map((k) => (
+                          <button key={k} type="button" className="chip chip--src" aria-pressed={s.includes(k)} onClick={() => veksleKilde(f.id, k)}>
+                            {s.includes(k) && <span aria-hidden="true">✓</span>}{KILDE_NAVN[k]}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
                     {s.filter((k) => VELG_TEKST[k] && kilderFor(k, f.id).length).map((k) => {
                       const nøkkel = `${f.id}:${k}`;
                       const valgtK = valgtKilde(f.id, k);
@@ -216,7 +219,7 @@ export default function Sjekken() {
                     {s.includes('egen') && (
                       <div className="rec-own">
                         <label>Du betaler (kr i måneden)
-                          <input type="text" inputMode="numeric" autoComplete="off" value={pris[f.id] || ''} onChange={(e) => setPris((p) => ({ ...p, [f.id]: e.target.value }))} placeholder="f.eks. 200" />
+                          <input type="text" inputMode="numeric" enterKeyHint="done" autoComplete="off" value={pris[f.id] || ''} onChange={(e) => setPris((p) => ({ ...p, [f.id]: e.target.value }))} placeholder="f.eks. 200" />
                         </label>
                         {f.prisLav != null && f.prisHoy != null && <p>Vanlig pris: {f.prisLav}–{f.prisHoy} kr i måneden</p>}
                       </div>

@@ -143,12 +143,15 @@ export default function dekket() {
         html = html
           .replace(/\s*<link rel="(?:icon|apple-touch-icon|manifest|shortcut icon)"[^>]*>/g, '')
           .replace(/\s*<meta (?:property="og:|name="twitter:|name="theme-color")[^>]*>/g, '')
-          .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+          .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+          .replace(/\s*<link [^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '');
 
         const tittel = tekst(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]);
         const beskrivelse = tekst(html.match(/<meta name="description" content="([^"]*)"/)?.[1]);
 
         const hode = [
+          '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
+          '<link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="icon" href="/favicon.ico" sizes="48x48">',
           '<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">',
           '<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">',
