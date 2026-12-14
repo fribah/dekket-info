@@ -357,6 +357,7 @@ a:hover { color: #000; background: var(--neon-tint); }
 .korttabell td.selskap { min-width: 140px; }
 /* På mobil stables hver rad: kortnavn, tekst, lenke */
 @media (max-width: 640px) {
+  .korttabell { min-width: 0; }
   .korttabell thead { display: none; }
   .korttabell, .korttabell tbody, .korttabell tr, .korttabell td { display: block; }
   .korttabell tr { padding: 14px 0; border-bottom: 1px solid var(--divider); }
