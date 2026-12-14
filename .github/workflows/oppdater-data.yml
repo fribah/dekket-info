@@ -1,0 +1,42 @@
+name: Oppdater data fra Google Sheets
+
+# Kjøres med knappen «Run workflow» under Actions-fanen på GitHub.
+# Henter arket, sjekker det for feil og committer ny data. Netlify bygger siden på nytt etter push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oppdater-data
+  cancel-in-progress: false
+
+jobs:
+  oppdater:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Hent arket
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: node scripts/sync-sheet.mjs
+
+      - name: Commit hvis noe er endret
+        run: |
+          # Tidsstempelet endres hver gang, så se bort fra det når vi sjekker for endringer.
+          if git diff --quiet -I'"oppdatert":' -- src/data/forsikringsdata.json; then
+            echo "Ingen endringer i arket."
+            git checkout -- src/data/forsikringsdata.json
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/forsikringsdata.json
+          git commit -m "Oppdater data fra Google Sheets"
+          git push

@@ -1,0 +1,55 @@
+forsikring,variant,selskap,produkt,pris_mnd,profil,hentet,lenke,bekreftet
+bil,ansvar,Gjensidige,Ansvar,499,standard,2026-03,,nei
+bil,ansvar,If,Ansvar,450,standard,2026-03,,nei
+bil,ansvar,DNB,Ansvar,465,standard,2026-04,,nei
+bil,ansvar,Enter,Ansvar,420,standard,2026-04,,nei
+bil,ansvar,Tryg,Ansvar,480,standard,2026-03,,nei
+bil,delkasko,Gjensidige,Delkasko,750,standard,2026-03,,nei
+bil,delkasko,If,Delkasko,720,standard,2026-03,,nei
+bil,delkasko,DNB,Delkasko,780,standard,2026-04,,nei
+bil,delkasko,Enter,Delkasko,690,standard,2026-04,,nei
+bil,delkasko,Tryg,Delkasko,760,standard,2026-03,,nei
+bil,kasko,DNB,Kasko,1600,standard,2026-04,,ja
+bil,kasko,DNB,Toppkasko,1637,standard,2026-04,,ja
+bil,kasko,Enter,Toppkasko,1776,standard,2026-04,,ja
+bil,kasko,Gjensidige,Kasko,1550,standard,2026-03,,nei
+bil,kasko,If,Kasko,1620,standard,2026-03,,nei
+bil,kasko,Tryg,Kasko,1590,standard,2026-03,,nei
+innbo,,Gjensidige,Innbo,189,standard,2026-03,,nei
+innbo,,If,Innbo,175,standard,2026-03,,nei
+innbo,,Tryg,Innbo,195,standard,2026-03,,nei
+innbo,,Storebrand,Innbo,210,standard,2026-02,,nei
+innbo,,SpareBank 1,Innbo,185,standard,2026-03,,nei
+reise,,Gjensidige,Årsreise,230,standard,2026-03,,nei
+reise,,If,Årsreise,215,standard,2026-03,,nei
+reise,,DNB,Årsreise,249,standard,2026-04,,nei
+reise,,Europeiske,Årsreise,199,standard,2026-03,,nei
+reise,,SpareBank 1,Årsreise,220,standard,2026-02,,nei
+barne,,Storebrand,Barneforsikring,279,standard,2026-02,,nei
+barne,,Gjensidige,Barneforsikring,315,standard,2026-03,,nei
+barne,,SpareBank 1,Barneforsikring,295,standard,2026-02,,nei
+barne,,If,Barneforsikring,330,standard,2026-03,,nei
+liv,,Storebrand,Livsforsikring,250,standard,2025-12,,nei
+liv,,Gjensidige,Livsforsikring,280,standard,2025-12,,nei
+liv,,DNB,Livsforsikring,265,standard,2025-12,,nei
+liv,,SpareBank 1,Livsforsikring,240,standard,2026-01,,nei
+helse,behandling,Vertikal Helse,Behandlingsforsikring,399,standard,2026-03,,nei
+helse,behandling,Gjensidige,Behandlingsforsikring,420,standard,2026-03,,nei
+helse,behandling,If,Behandlingsforsikring,450,standard,2026-03,,nei
+helse,uforhet,Storebrand,Uføreforsikring,680,standard,2026-01,,nei
+helse,uforhet,Gjensidige,Uføreforsikring,720,standard,2026-01,,nei
+helse,uforhet,DNB,Uføreforsikring,650,standard,2026-01,,nei
+helse,kritisk_sykdom,Storebrand,Kritisk sykdom,180,standard,2026-02,,nei
+helse,kritisk_sykdom,Gjensidige,Kritisk sykdom,195,standard,2026-02,,nei
+helse,kritisk_sykdom,DNB,Kritisk sykdom,170,standard,2026-02,,nei
+dyr,hund,Agria,Hund basis,350,standard,2026-03,,nei
+dyr,hund,Gjensidige,Hund,390,standard,2026-03,,nei
+dyr,hund,If,Hund,375,standard,2026-03,,nei
+dyr,katt,Agria,Katt basis,230,standard,2026-03,,nei
+dyr,katt,Gjensidige,Katt,265,standard,2026-03,,nei
+dyr,katt,If,Katt,250,standard,2026-03,,nei
+sykkel,,Eika,Sykkelforsikring,79,standard,2025-10,,nei
+sykkel,,Gjensidige,Sykkelforsikring,95,standard,2025-10,,nei
+ulykke,,Gjensidige,Ulykke,89,standard,2026-02,,nei
+ulykke,,If,Ulykke,95,standard,2026-02,,nei
+ulykke,,Storebrand,Ulykke,85,standard,2026-02,,nei

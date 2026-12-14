@@ -1,0 +1,1317 @@
+{
+  "oppdatert": "2026-12-06T10:11:33.798Z",
+  "kilde": "mal",
+  "situasjoner": [
+    {
+      "id": "leier",
+      "navn": "Leier bolig",
+      "gruppe": "Bolig",
+      "rekkefolge": 1
+    },
+    {
+      "id": "leilighet",
+      "navn": "Eier leilighet",
+      "gruppe": "Bolig",
+      "rekkefolge": 2
+    },
+    {
+      "id": "hus",
+      "navn": "Eier hus",
+      "gruppe": "Bolig",
+      "rekkefolge": 3
+    },
+    {
+      "id": "hytte",
+      "navn": "Har hytte",
+      "gruppe": "Bolig",
+      "rekkefolge": 4
+    },
+    {
+      "id": "jobber",
+      "navn": "Jobber",
+      "gruppe": "Familie og jobb",
+      "rekkefolge": 5
+    },
+    {
+      "id": "partner",
+      "navn": "Bor med partner",
+      "gruppe": "Familie og jobb",
+      "rekkefolge": 6
+    },
+    {
+      "id": "barn",
+      "navn": "Har barn",
+      "gruppe": "Familie og jobb",
+      "rekkefolge": 7
+    },
+    {
+      "id": "lan",
+      "navn": "Har boliglån",
+      "gruppe": "Familie og jobb",
+      "rekkefolge": 8
+    },
+    {
+      "id": "bil",
+      "navn": "Bil",
+      "gruppe": "Dette har du",
+      "rekkefolge": 9
+    },
+    {
+      "id": "spark",
+      "navn": "Elsparkesykkel",
+      "gruppe": "Dette har du",
+      "rekkefolge": 10
+    },
+    {
+      "id": "dyr",
+      "navn": "Hund eller katt",
+      "gruppe": "Dette har du",
+      "rekkefolge": 11
+    },
+    {
+      "id": "reiser",
+      "navn": "Reiser utenlands",
+      "gruppe": "Dette har du",
+      "rekkefolge": 12
+    }
+  ],
+  "forsikringer": [
+    {
+      "id": "bil",
+      "navn": "Bilforsikring",
+      "nivaa": "lov",
+      "naar": [
+        [
+          "bil"
+        ]
+      ],
+      "hvorfor": "Fordi du har bil. Ansvarsdelen er lovpålagt.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 420,
+      "prisHoy": 499,
+      "side": "forsikringer/bilforsikring"
+    },
+    {
+      "id": "spark",
+      "navn": "Elsparkesykkel",
+      "nivaa": "lov",
+      "naar": [
+        [
+          "spark"
+        ]
+      ],
+      "hvorfor": "Fordi du har elsparkesykkel. Ansvar er lovpålagt.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 30,
+      "prisHoy": 60,
+      "side": "forsikringer/elsparkesykkelforsikring"
+    },
+    {
+      "id": "innbo",
+      "navn": "Innboforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "leier"
+        ],
+        [
+          "leilighet"
+        ],
+        [
+          "hus"
+        ]
+      ],
+      "hvorfor": "Fordi du har ting hjemme som kan brenne, bli stjålet eller få vannskade.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "fagforening",
+        "vet_ikke"
+      ],
+      "prisLav": 175,
+      "prisHoy": 210,
+      "side": "forsikringer/innboforsikring"
+    },
+    {
+      "id": "hus",
+      "navn": "Husforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "hus"
+        ]
+      ],
+      "hvorfor": "Fordi du eier huset. Banken krever den som regel.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 700,
+      "prisHoy": 1100,
+      "side": "forsikringer/husforsikring"
+    },
+    {
+      "id": "hytte",
+      "navn": "Hytteforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "hytte"
+        ]
+      ],
+      "hvorfor": "Fordi du har hytte.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 300,
+      "prisHoy": 500,
+      "side": "forsikringer/hytteforsikring"
+    },
+    {
+      "id": "reise",
+      "navn": "Reiseforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "reiser"
+        ]
+      ],
+      "hvorfor": "Fordi du reiser utenlands.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "kort",
+        "fagforening",
+        "jobb",
+        "vet_ikke"
+      ],
+      "prisLav": 199,
+      "prisHoy": 249,
+      "side": "forsikringer/reiseforsikring"
+    },
+    {
+      "id": "ufore",
+      "navn": "Uføreforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "jobber"
+        ]
+      ],
+      "hvorfor": "Fordi du lever av lønnen din. NAV gir omtrent 66 prosent.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "fagforening",
+        "jobb",
+        "vet_ikke"
+      ],
+      "prisLav": 200,
+      "prisHoy": 320,
+      "side": "forsikringer/uforeforsikring"
+    },
+    {
+      "id": "liv",
+      "navn": "Livsforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "barn"
+        ],
+        [
+          "lan"
+        ]
+      ],
+      "hvorfor": "Fordi andre er avhengige av inntekten din.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "fagforening",
+        "jobb",
+        "vet_ikke"
+      ],
+      "prisLav": 90,
+      "prisHoy": 180,
+      "side": "forsikringer/livsforsikring"
+    },
+    {
+      "id": "liv",
+      "navn": "Livsforsikring",
+      "nivaa": "kan",
+      "naar": [
+        [
+          "partner",
+          "!barn",
+          "!lan"
+        ]
+      ],
+      "hvorfor": "Hvis partneren ikke klarer seg alene.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "fagforening",
+        "jobb",
+        "vet_ikke"
+      ],
+      "prisLav": 90,
+      "prisHoy": 180,
+      "side": "forsikringer/livsforsikring"
+    },
+    {
+      "id": "barne",
+      "navn": "Barneforsikring",
+      "nivaa": "bor",
+      "naar": [
+        [
+          "barn"
+        ]
+      ],
+      "hvorfor": "Fordi du har barn.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 279,
+      "prisHoy": 330,
+      "side": "forsikringer/barneforsikring"
+    },
+    {
+      "id": "ulykke",
+      "navn": "Ulykkesforsikring",
+      "nivaa": "kan",
+      "naar": [],
+      "hvorfor": "Ofte dekket av jobb eller fagforening.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "fagforening",
+        "jobb",
+        "vet_ikke"
+      ],
+      "prisLav": 85,
+      "prisHoy": 95,
+      "side": "forsikringer/ulykkesforsikring"
+    },
+    {
+      "id": "dyr",
+      "navn": "Dyreforsikring",
+      "nivaa": "kan",
+      "naar": [
+        [
+          "dyr"
+        ]
+      ],
+      "hvorfor": "Veterinærregningen kan bli stor.",
+      "kilder": [
+        "har_ikke",
+        "egen",
+        "vet_ikke"
+      ],
+      "prisLav": 230,
+      "prisHoy": 265,
+      "side": "forsikringer/dyreforsikring"
+    }
+  ],
+  "kilder": [
+    {
+      "id": "dnb_mastercard",
+      "type": "kort",
+      "navn": "DNB Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr.",
+      "lenke": "https://dokument.fremtind.no/documents/bevis-reiseforsikring-dnb-mastercard.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "dnb_saga_gull",
+      "type": "kort",
+      "navn": "SAGA Gull Mastercard (DNB)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr.",
+      "lenke": "https://dokument.fremtind.no/documents/bevis-reiseforsikring-dnb-saga-gull-mastercard.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "sas_eurobonus",
+      "type": "kort",
+      "navn": "SAS EuroBonus World Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reisen må starte og slutte i Norden, og de første 90 dagene dekkes. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 20 000 kr per person, egenandel 500 kr.",
+      "lenke": "https://www.tryg.no/sites/default/files/download/pdf/2025-07/TRYG-N_Reise-avbestillingsforsikring_SAS-Eurobonus-World-Mastercard_RF03-1912-02_jun25_AA.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "remember_black",
+      "type": "kort",
+      "navn": "re:member black",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transport og hotell betalt med kortet. Reiser inntil 90 dager. Dekker deg, ektefelle eller samboer og barn under 21 år, eller inntil 3 medreisende. Avbestilling 20 000 kr per person, egenandel 500 kr.",
+      "lenke": "https://www.remember.no/globalassets/norge/dokument/forsikringer/reiseforsikring/forsikringsbevis-reise--og-avbestillingsforsikring-remember-kredittkort-01.04.2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "coop_mastercard",
+      "type": "kort",
+      "navn": "Coop Mastercard",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 50 000 kr, egenandel 500 kr. Dekker også egenandel på leiebil inntil 12 000 kr.",
+      "lenke": "https://assets.eu.ctfassets.net/69zmfo9ko3qk/59IFzWaQZ1k43omBGOzOac/e1343a02f52f6d955f7cf261591753c6/Reiseforsikringsbevis_COOP_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "bank_norwegian",
+      "type": "kort",
+      "navn": "Bank Norwegian Visa",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 75 % av transport og overnatting betalt med kortet (reiser bestilt fra 1. august 2026). Bare de første 45 dagene dekkes. Dekker deg, ektefelle eller samboer og barn, men ikke andre medreisende. Avbestilling 25 000 kr per person, egenandel 2 000 kr.",
+      "lenke": "https://www.banknorwegian.no/Documents/NO/creditcard/Travel_insurance_terms_Tryg_NO.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "trumf",
+      "type": "kort",
+      "navn": "Trumf Kredittkort (Visa)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten, eller av reisen med overnatting, betalt med kortet. Reiser inntil 60 dager. Dekker husstanden og inntil 3 medreisende, maks 5 personer. Avbestilling 15 000 kr per person.",
+      "lenke": "https://www.trumf.no/filer/7ba2825ac53386413e7cef9217dd3889480fee29",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "morrow",
+      "type": "kort",
+      "navn": "Morrow Bank kredittkort (tidligere Komplett Bank)",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, ektefelle eller samboer og hjemmeboende barn under 23 år, eller inntil 3 medreisende. Avbestilling 200 000 kr, egenandel 1 500 kr. Dekker også egenandel på leiebil inntil 20 000 kr.",
+      "lenke": "https://cdn.sanity.io/files/rdsuiejb/prod2024q3copy/a1683e2e89193e72355d280d8c50084e396ace55.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "sparebank1",
+      "type": "kort",
+      "navn": "SpareBank 1 Kredittkort",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling inntil 50 000 kr, egenandel 500 kr. Egenandel på leiebil inntil 12 000 kr hvis leien er betalt med kortet.",
+      "lenke": "https://www.sparebank1.no/content/dam/SB1/vedlegg/vilkar/Kort/Reiseforsikringsbevis_SB1_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "nordea_gold",
+      "type": "kort",
+      "navn": "Nordea Gold",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende, men ikke personer over 75 år. Avbestilling 20 000 kr per person.",
+      "lenke": "https://www.nordea.no/Images/152-434027/Tryg-reise-avbestillingsforsikring-nordea-gold.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "nordea_premium",
+      "type": "kort",
+      "navn": "Nordea Premium",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Bare for Premium-kunder. Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker deg, familien eller inntil 3 medreisende. Avbestilling 30 000 kr per person. Egenandel på leiebil inntil 10 000 kr hvis leien er betalt med kortet.",
+      "lenke": "https://www.nordea.no/Images/152-434026/Tryg-reise-avbestillingsforsikring-nordea-premium.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "storebrand",
+      "type": "kort",
+      "navn": "Storebrand Kredittkort",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transport eller overnatting betalt med kortet. Reiser inntil 90 dager. Dekker husstanden (barn under 25 år) eller deg og inntil 3 medreisende. Avbestilling inntil 100 000 kr, ingen egenandel.",
+      "lenke": "https://www.storebrand.no/privat/bank-og-lan/kredittkort/reiseforsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "handelsbanken_gold",
+      "type": "kort",
+      "navn": "Handelsbanken Gold",
+      "dekker": [
+        "reise"
+      ],
+      "vilkar": "Minst 50 % av transporten betalt med kortet. Reiser inntil 90 dager. Dekker husstanden eller deg og inntil 3 medreisende. Vilkårene vi fant er fra 2019 og må sjekkes.",
+      "lenke": "https://edge.sitecorecloud.io/zurichinsurf8c0-zwpshared-prod-d824/media/project/zurich-headless/nordics/docs/handelsbanken-no/handelsbanken-norge_gold_2019.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "kort_instabank",
+      "type": "kort",
+      "navn": "Instabank kredittkort",
+      "dekker": [],
+      "vilkar": "Kortet har ikke reiseforsikring inkludert.",
+      "lenke": "https://instabank.no/kredittkort/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_fagforbundet",
+      "type": "fagforening",
+      "navn": "Fagforbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. Uføre-, livs- og ulykkesforsikringen legges på med reservasjonsrett, men koster ekstra og telles ikke her.",
+      "lenke": "https://www.lofavor.no/doc/11_Fagforbundet_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_fellesforbundet",
+      "type": "fagforening",
+      "navn": "Fellesforbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring (ca. 112 000 kr ved død) og fritidsulykke for deg selv, men de erstatter ikke en vanlig livs- eller ulykkesforsikring.",
+      "lenke": "https://www.lofavor.no/doc/02_FF_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_hk",
+      "type": "fagforening",
+      "navn": "Handel og Kontor (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring (ca. 112 000 kr ved død) og fritidsulykke for deg selv.",
+      "lenke": "https://hk.no/shared-files/6888",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_elogit",
+      "type": "fagforening",
+      "navn": "EL og IT Forbundet (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet. Reiseforsikring, uføre- og gruppelivsforsikring legges også på med reservasjonsrett. Sjekk om du har reservert deg og om du betaler ekstra for dem.",
+      "lenke": "https://www.lofavor.no/doc/14_ELogIT_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_naf",
+      "type": "fagforening",
+      "navn": "Norsk Arbeidsmandsforbund (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring og fritidsulykke for deg selv.",
+      "lenke": "https://arbeidsmandsforbundet.no/bli-medlem/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nnn",
+      "type": "fagforening",
+      "navn": "NNN (LO)",
+      "dekker": [
+        "innbo"
+      ],
+      "vilkar": "Innboforsikring (LOfavør) følger med medlemskapet, med 3 000 kr i egenandel. Du kan ha reservert deg. I tillegg har du en liten grunnforsikring og fritidsulykke for deg selv.",
+      "lenke": "https://www.lofavor.no/doc/03_NNN_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_utdanningsforbundet",
+      "type": "fagforening",
+      "navn": "Utdanningsforbundet (Unio)",
+      "dekker": [
+        "liv",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen legges automatisk på nye medlemmer og koster ekstra (1 200 kr i året i 2026). Den gir livsforsikring på 5 G og ulykkesforsikring for familien. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.utdanningsforbundet.no/forsikring-og-medlemsfordeler/forsikringer/grunnforsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nsf",
+      "type": "fagforening",
+      "navn": "Norsk Sykepleierforbund (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Livsforsikringspakken (KLP) legges automatisk på nye medlemmer og koster 204 kr i måneden. Den gir 600 000 kr ved død, uførekapital og ulykkesforsikring for familien. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.nsf.no/sites/default/files/2026-08/nsf-1413767-v1-2026_nsfs_livsforsikringspakke.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_forskerforbundet",
+      "type": "fagforening",
+      "navn": "Forskerforbundet (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen gjelder alle ordinære medlemmer og koster rundt 220 kr i måneden. Den gir livsforsikring på 6 G, uføreforsikring, kritisk sykdom og familieulykke. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.forskerforsikring.no/forsikringer/meg-og-mine/grunnforsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_pf",
+      "type": "fagforening",
+      "navn": "Politiets Fellesforbund (Unio)",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "PF Grunnforsikringer legges automatisk på og koster 259 kr i måneden. De gir 1 mill. kr ved død (synker etter 50 år), uførekapital, ulykke og kritisk sykdom. Du kan reservere deg. Innbo og reise må kjøpes.",
+      "lenke": "https://www.pfforsikring.no/forsikringer/meg-og-mine/pf-obligatoriske/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_lederne",
+      "type": "fagforening",
+      "navn": "Lederne",
+      "dekker": [
+        "liv",
+        "ufore",
+        "ulykke"
+      ],
+      "vilkar": "Grunnforsikringen gir familieulykke og en liten sum ved død. Ledernepakken legges automatisk på med reservasjonsrett og koster 210 kr i måneden: inntil 500 000 kr ved død og inntil 400 000 kr ved uførhet. Innbo og reise må kjøpes.",
+      "lenke": "https://lederne.no/content/uploads/2026/02/Lederne-brosjyre_205x275_2026.pdf",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_delta",
+      "type": "fagforening",
+      "navn": "Delta (YS)",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris på YS-forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.delta.no/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_parat",
+      "type": "fagforening",
+      "navn": "Parat (YS)",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris på YS-forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.parat.com/medlemsfordeler/medlemspris-pa-forsikring-hos-gjensidige/139418",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_tekna",
+      "type": "fagforening",
+      "navn": "Tekna",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med for yrkesaktive medlemmer. Du får medlemspris på forsikringer hos Gjensidige, men må kjøpe dem selv.",
+      "lenke": "https://www.tekna.no/medlemsfordeler/forsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_econa",
+      "type": "fagforening",
+      "navn": "Econa",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med medlemskapet. Du får medlemspris gjennom Econa Forsikring (Landkreditt fra 2027), men må kjøpe dem selv.",
+      "lenke": "https://www.econa.no/medlemsfordeler/forsikring",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_juristforbundet",
+      "type": "fagforening",
+      "navn": "Juristforbundet",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger varig med medlemskapet. Nye medlemmer får gratis innbo i 6 måneder. Andre forsikringer kjøpes til medlemspris.",
+      "lenke": "https://www.juristforbundet.no/medlemskap/forsikring-bank-og-pensjon/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_samfunnsviterne",
+      "type": "fagforening",
+      "navn": "Samfunnsviterne",
+      "dekker": [],
+      "vilkar": "Ingen person- eller reiseforsikring følger med medlemskapet. Du får medlemspris, men må kjøpe dem selv.",
+      "lenke": "https://www.samfunnsviterne.no/medlemsfordeler/forsikre-krisene-i-livet-ditt",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_legeforeningen",
+      "type": "fagforening",
+      "navn": "Den norske legeforening",
+      "dekker": [],
+      "vilkar": "Ingen innbo-, reise-, liv- eller ulykkesforsikring følger med medlemskapet. Ansvarsforsikringen er frivillig.",
+      "lenke": "https://www.legeforeningen.no/medlem/medlemsfordeler/ansvarsforsikring/",
+      "sistSjekket": "2026-12-06"
+    },
+    {
+      "id": "fag_nito",
+      "type": "fagforening",
+      "navn": "NITO",
+      "dekker": [],
+      "vilkar": "Ingen forsikring følger med for yrkesaktive medlemmer, bare gratis legehjelp på telefon. Forsikringer kjøpes til medlemspris hos Tryg.",
+      "lenke": "https://www.nito.no/medlemskap-og-fordeler/medlemsfordeler/",
+      "sistSjekket": "2026-12-06"
+    }
+  ],
+  "priser": {
+    "bil": [
+      {
+        "variant": "ansvar",
+        "selskap": "Enter",
+        "produkt": "Ansvar",
+        "pris": 420,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "ansvar",
+        "selskap": "If",
+        "produkt": "Ansvar",
+        "pris": 450,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "ansvar",
+        "selskap": "DNB",
+        "produkt": "Ansvar",
+        "pris": 465,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "ansvar",
+        "selskap": "Tryg",
+        "produkt": "Ansvar",
+        "pris": 480,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "ansvar",
+        "selskap": "Gjensidige",
+        "produkt": "Ansvar",
+        "pris": 499,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "delkasko",
+        "selskap": "Enter",
+        "produkt": "Delkasko",
+        "pris": 690,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "delkasko",
+        "selskap": "If",
+        "produkt": "Delkasko",
+        "pris": 720,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "delkasko",
+        "selskap": "Gjensidige",
+        "produkt": "Delkasko",
+        "pris": 750,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "delkasko",
+        "selskap": "Tryg",
+        "produkt": "Delkasko",
+        "pris": 760,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "delkasko",
+        "selskap": "DNB",
+        "produkt": "Delkasko",
+        "pris": 780,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kasko",
+        "selskap": "Gjensidige",
+        "produkt": "Kasko",
+        "pris": 1550,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kasko",
+        "selskap": "Tryg",
+        "produkt": "Kasko",
+        "pris": 1590,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kasko",
+        "selskap": "DNB",
+        "produkt": "Kasko",
+        "pris": 1600,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": true
+      },
+      {
+        "variant": "kasko",
+        "selskap": "If",
+        "produkt": "Kasko",
+        "pris": 1620,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kasko",
+        "selskap": "DNB",
+        "produkt": "Toppkasko",
+        "pris": 1637,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": true
+      },
+      {
+        "variant": "kasko",
+        "selskap": "Enter",
+        "produkt": "Toppkasko",
+        "pris": 1776,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": true
+      }
+    ],
+    "innbo": [
+      {
+        "variant": null,
+        "selskap": "If",
+        "produkt": "Innbo",
+        "pris": 175,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "SpareBank 1",
+        "produkt": "Innbo",
+        "pris": 185,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Innbo",
+        "pris": 189,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Tryg",
+        "produkt": "Innbo",
+        "pris": 195,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Storebrand",
+        "produkt": "Innbo",
+        "pris": 210,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "reise": [
+      {
+        "variant": null,
+        "selskap": "Europeiske",
+        "produkt": "Årsreise",
+        "pris": 199,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "If",
+        "produkt": "Årsreise",
+        "pris": 215,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "SpareBank 1",
+        "produkt": "Årsreise",
+        "pris": 220,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Årsreise",
+        "pris": 230,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "DNB",
+        "produkt": "Årsreise",
+        "pris": 249,
+        "profil": "standard",
+        "hentet": "2026-04",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "barne": [
+      {
+        "variant": null,
+        "selskap": "Storebrand",
+        "produkt": "Barneforsikring",
+        "pris": 279,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "SpareBank 1",
+        "produkt": "Barneforsikring",
+        "pris": 295,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Barneforsikring",
+        "pris": 315,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "If",
+        "produkt": "Barneforsikring",
+        "pris": 330,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "liv": [
+      {
+        "variant": null,
+        "selskap": "SpareBank 1",
+        "produkt": "Livsforsikring",
+        "pris": 240,
+        "profil": "standard",
+        "hentet": "2026-01",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Storebrand",
+        "produkt": "Livsforsikring",
+        "pris": 250,
+        "profil": "standard",
+        "hentet": "2025-12",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "DNB",
+        "produkt": "Livsforsikring",
+        "pris": 265,
+        "profil": "standard",
+        "hentet": "2025-12",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Livsforsikring",
+        "pris": 280,
+        "profil": "standard",
+        "hentet": "2025-12",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "helse": [
+      {
+        "variant": "kritisk_sykdom",
+        "selskap": "DNB",
+        "produkt": "Kritisk sykdom",
+        "pris": 170,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kritisk_sykdom",
+        "selskap": "Storebrand",
+        "produkt": "Kritisk sykdom",
+        "pris": 180,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "kritisk_sykdom",
+        "selskap": "Gjensidige",
+        "produkt": "Kritisk sykdom",
+        "pris": 195,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "behandling",
+        "selskap": "Vertikal Helse",
+        "produkt": "Behandlingsforsikring",
+        "pris": 399,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "behandling",
+        "selskap": "Gjensidige",
+        "produkt": "Behandlingsforsikring",
+        "pris": 420,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "behandling",
+        "selskap": "If",
+        "produkt": "Behandlingsforsikring",
+        "pris": 450,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "uforhet",
+        "selskap": "DNB",
+        "produkt": "Uføreforsikring",
+        "pris": 650,
+        "profil": "standard",
+        "hentet": "2026-01",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "uforhet",
+        "selskap": "Storebrand",
+        "produkt": "Uføreforsikring",
+        "pris": 680,
+        "profil": "standard",
+        "hentet": "2026-01",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "uforhet",
+        "selskap": "Gjensidige",
+        "produkt": "Uføreforsikring",
+        "pris": 720,
+        "profil": "standard",
+        "hentet": "2026-01",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "dyr": [
+      {
+        "variant": "katt",
+        "selskap": "Agria",
+        "produkt": "Katt basis",
+        "pris": 230,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "katt",
+        "selskap": "If",
+        "produkt": "Katt",
+        "pris": 250,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "katt",
+        "selskap": "Gjensidige",
+        "produkt": "Katt",
+        "pris": 265,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "hund",
+        "selskap": "Agria",
+        "produkt": "Hund basis",
+        "pris": 350,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "hund",
+        "selskap": "If",
+        "produkt": "Hund",
+        "pris": 375,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": "hund",
+        "selskap": "Gjensidige",
+        "produkt": "Hund",
+        "pris": 390,
+        "profil": "standard",
+        "hentet": "2026-03",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "sykkel": [
+      {
+        "variant": null,
+        "selskap": "Eika",
+        "produkt": "Sykkelforsikring",
+        "pris": 79,
+        "profil": "standard",
+        "hentet": "2025-10",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Sykkelforsikring",
+        "pris": 95,
+        "profil": "standard",
+        "hentet": "2025-10",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ],
+    "ulykke": [
+      {
+        "variant": null,
+        "selskap": "Storebrand",
+        "produkt": "Ulykke",
+        "pris": 85,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "Gjensidige",
+        "produkt": "Ulykke",
+        "pris": 89,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      },
+      {
+        "variant": null,
+        "selskap": "If",
+        "produkt": "Ulykke",
+        "pris": 95,
+        "profil": "standard",
+        "hentet": "2026-02",
+        "lenke": null,
+        "bekreftet": false
+      }
+    ]
+  },
+  "selskaper": [
+    {
+      "id": "agria",
+      "navn": "Agria",
+      "nettside": null,
+      "beskrivelse": ""
+    },
+    {
+      "id": "dnb",
+      "navn": "DNB",
+      "nettside": "https://www.dnb.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "eika",
+      "navn": "Eika",
+      "nettside": null,
+      "beskrivelse": ""
+    },
+    {
+      "id": "enter",
+      "navn": "Enter",
+      "nettside": "https://www.enterforsikring.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "europeiske",
+      "navn": "Europeiske",
+      "nettside": "https://www.europeiske.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "fremtind",
+      "navn": "Fremtind",
+      "nettside": "https://www.fremtind.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "gjensidige",
+      "navn": "Gjensidige",
+      "nettside": "https://www.gjensidige.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "if",
+      "navn": "If",
+      "nettside": "https://www.if.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "sparebank-1",
+      "navn": "SpareBank 1",
+      "nettside": "https://www.sparebank1.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "storebrand",
+      "navn": "Storebrand",
+      "nettside": "https://www.storebrand.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "tryg",
+      "navn": "Tryg",
+      "nettside": "https://www.tryg.no",
+      "beskrivelse": ""
+    },
+    {
+      "id": "vertikal-helse",
+      "navn": "Vertikal Helse",
+      "nettside": null,
+      "beskrivelse": ""
+    }
+  ]
+}

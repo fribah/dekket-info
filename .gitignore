@@ -1,2 +1,7 @@
 node_modules
 dist
+
+# Genereres av scripts/lag-selskapssider.mjs
+selskaper.html
+selskaper/
+public/sitemap.xml

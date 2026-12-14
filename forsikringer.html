@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hvilke forsikringer trenger du egentlig? | Dekket</title>
+  <title>Alle forsikringer | dekket.info</title>
   <meta name="description" content="Velg din livssituasjon og finn ut hvilke forsikringer du trenger, hvilke du kan droppe, og hvor mye du kan spare ved å samle." />
   <link rel="canonical" href="https://dekket.info/forsikringer" />
   <meta property="og:title" content="Hvilke forsikringer trenger du egentlig? | dekket.info" />
   <meta property="og:description" content="Velg din livssituasjon og finn ut hvilke forsikringer du trenger." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dekket.info/forsikringer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">
   {
@@ -34,47 +31,20 @@
   <!-- ── Header ── -->
   <header class="site-header">
     <div class="container site-header-inner">
-      <a href="/" class="logo" aria-label="dekket.info forside">
-        <!-- D-shield: flat left, rounded right -->
-        <img src="/images/android-chrome-192x192.png" width="28" height="28" alt="" aria-hidden="true">
-        <span>dekket<span class="logo-dot">.info</span></span>
-      </a>
-      <nav aria-label="Hovedmeny">
-        <div class="hamburger-wrap" id="hambWrap">
-          <button class="hamburger-btn" aria-label="Åpne meny" aria-expanded="false" aria-controls="hambMenu" id="hambBtn" onclick="toggleHamb()">
-            <span></span><span></span><span></span>
-          </button>
-          <div class="hamburger-dropdown" id="hambMenu" role="menu">
-            <a href="/forsikringer/innboforsikring" role="menuitem">Innboforsikring</a>
-            <a href="/forsikringer/bilforsikring" role="menuitem">Bilforsikring</a>
-            <a href="/forsikringer/reiseforsikring" role="menuitem">Reiseforsikring</a>
-            <a href="/forsikringer/barneforsikring" role="menuitem">Barneforsikring</a>
-            <a href="/forsikringer/livsforsikring" role="menuitem">Livsforsikring</a>
-            <a href="/forsikringer/helseforsikring" role="menuitem">Helseforsikring</a>
-            <a href="/forsikringer/ulykkesforsikring" role="menuitem">Ulykkesforsikring</a>
-            <a href="/forsikringer/dyreforsikring" role="menuitem">Dyreforsikring</a>
-            <a href="/forsikringer/sykkelforsikring" role="menuitem">Sykkelforsikring</a>
-            <div class="menu-divider"></div>
-            <a href="/forsikringer" class="menu-all" role="menuitem" aria-current="page">Alle forsikringer →</a>
-          </div>
+      <a href="/" class="logo" aria-label="dekket.info forside">dekket<span class="logo-dot">.info</span></a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <div class="meny-lenker" id="hovedmeny">
+          <a href="/forsikringer" aria-current="page">Alle forsikringer</a>
+          <a href="/selskaper">Selskaper</a>
+          <a href="/om">Om</a>
         </div>
+        <a href="/finn-forsikringer" class="btn">Finn forsikringer</a>
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="hovedmeny"><span class="visually-hidden">Meny</span><span class="meny-ikon" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
-  <script>
-    function toggleHamb(){
-      var w=document.getElementById("hambWrap");
-      var b=document.getElementById("hambBtn");
-      var open=w.classList.toggle("open");
-      b.setAttribute("aria-expanded",open);
-    }
-    document.addEventListener("click",function(e){
-      var w=document.getElementById("hambWrap");
-      if(w&&!w.contains(e.target)){w.classList.remove("open");document.getElementById("hambBtn").setAttribute("aria-expanded","false");}
-    });
-  </script>
 
-  <main class="container">
+  <main class="page">
 
     <!-- ── Breadcrumb ── -->
     <nav class="breadcrumb" aria-label="Brødsmuler">
@@ -83,13 +53,10 @@
 
     <!-- ── Hero ── -->
     <section class="hero">
-      <h1>Hvilke forsikringer trenger du <span>egentlig</span>?</h1>
-      <p>Kryss av det som gjelder for deg. Du trenger ikke logge inn med BankID og du vil ikke bli oppringt av forsikringsselskaper i etterkant.</p>
+      <h1>Alle forsikringer</h1>
+      <p>Hva de dekker, hvem som trenger dem og hva de koster. Vil du vite hvilke du bør ha, tar sjekken to minutter.</p>
+      <p style="margin-top:24px;"><a href="/finn-forsikringer" class="btn-split"><span>Finn forsikringer</span><span class="pil" aria-hidden="true">→</span></a></p>
     </section>
-
-    <!-- ══ React-appen mountes her ══ -->
-    <div id="root"></div>
-    <!-- ══ Slutt React ══ -->
 
     <!-- ── Tips (fra original App.jsx) ── -->
     <section class="seo-section">
@@ -120,6 +87,22 @@
           <h3>Reiseforsikring</h3>
           <p>Dekker sykdom, avbestilling og tap av bagasje. Sjekk om kredittkort eller fagforening allerede dekker noe.</p>
         </a>
+        <a href="/forsikringer/uforeforsikring" class="card">
+          <h3>Uføreforsikring</h3>
+          <p>Gir deg penger hvis du blir varig for syk til å jobbe. NAV dekker omtrent 66 prosent av inntekten.</p>
+        </a>
+        <a href="/forsikringer/husforsikring" class="card">
+          <h3>Husforsikring</h3>
+          <p>Dekker selve bygningen ved brann, vannskade og naturskade. Banken krever den som regel hvis du har boliglån.</p>
+        </a>
+        <a href="/forsikringer/hytteforsikring" class="card">
+          <h3>Hytteforsikring</h3>
+          <p>Husforsikring for fritidsboligen. Viktig fordi hytta ofte står tom.</p>
+        </a>
+        <a href="/forsikringer/elsparkesykkelforsikring" class="card">
+          <h3>Elsparkesykkelforsikring</h3>
+          <p>Ansvarsforsikring er påkrevd hvis du eier egen elsparkesykkel.</p>
+        </a>
         <a href="/forsikringer/barneforsikring" class="card">
           <h3>Barneforsikring</h3>
           <p>Gir barna trygghet ved sykdom eller ulykke. Kjøp den tidlig — det er billigere og lettere å bli godkjent.</p>
@@ -148,8 +131,8 @@
     </section>
 
     <!-- ── FAQ ── -->
-    <section class="seo-section faq-section">
-      <h2>Vanlige spørsmål</h2>
+    <section class="seo-section faq-section" aria-labelledby="faq-tittel">
+      <h2 id="faq-tittel">Vanlige spørsmål</h2>
 
       <details class="faq-item">
         <summary>Hvilke forsikringer er lovpålagt i Norge?</summary>
@@ -167,7 +150,7 @@
       </details>
 
       <details class="faq-item">
-        <summary>Er forsikringssjekken helt gratis?</summary>
+        <summary>Er sjekken helt gratis?</summary>
         <p>Ja. dekket.info er uavhengig og gratis. Vi selger ingen forsikringer og mottar ingen provisjon.</p>
       </details>
 
@@ -179,16 +162,14 @@
 
   </main>
 
-  <!-- ── Footer ── -->
   <footer class="site-footer">
-    <div class="links">
-      <a href="https://www.finansportalen.no/forsikring/" target="_blank" rel="noopener noreferrer">Finansportalen</a>
-      <a href="/om">Om</a>
+    <div class="container">
+      <a href="/" class="logo">dekket<span class="logo-dot">.info</span></a>
+      <div class="links"><a href="/forsikringer">Alle forsikringer</a><a href="/selskaper">Selskaper</a><a href="/om">Om</a></div>
+      <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning. dekket.info selger ikke forsikring.</p>
     </div>
-    <p>© 2026 dekket.info. All rights reserved. Uavhengig og laget med KI, ikke finansiell rådgivning.</p>
   </footer>
 
-  <script type="module" src="/src/main.jsx"></script>
-  <script src="/priser.js"></script>
+  <script type="module" src="/src/priser.js"></script>
 </body>
 </html>
